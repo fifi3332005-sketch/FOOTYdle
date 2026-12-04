@@ -3,6 +3,9 @@
    Główna logika gry
    ========================================================= */
 
+   // wczesniejsze ladowanie poczatku
+
+        const images = [ "images/background1.webp", "images/background2.webp", "images/logo.webp" ]; Promise.all( images.map(src => new Promise(resolve => { const img = new Image(); img.onload = resolve; img.onerror = resolve; img.src = src; })) ).then(() => { document.body.classList.add("loaded"); });
 
    // Wcześniejsze ładowanie grafik końcowych
 
