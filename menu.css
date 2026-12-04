@@ -40,6 +40,13 @@ body {
     cursor: url("./cursor-32.png") 1 1, auto;
 }
 
+body { 
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+body.loaded { opacity: 1; }
+
 /* 2. AUTOMAT ARCADE */
 
 .menu {
