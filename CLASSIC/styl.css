@@ -2,6 +2,15 @@
    GUESS THE FOOTBALL CLUB  RETRO PIXEL ARCADE
    Interfejs zbudowany w HTML i CSS
    =========================================================== */
+/* opoznienie ekranu
+    =========================================================== */
+
+    body { 
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    }
+
+    body.loaded { opacity: 1; }
 
 /* 1. PALETA KOLORW I USTAWIENIA */
 
