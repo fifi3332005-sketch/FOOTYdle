@@ -1,0 +1,296 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    >
+
+    <meta name="theme-color" content="#003d13">
+    <meta name="color-scheme" content="dark">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+    <title>FOOTYdle — Top 5</title>
+
+    <!-- CZCIONKI -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Press+Start+2P&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- STYLE GRY -->
+
+    <link rel="stylesheet" href="./styl.css?v=ekrany-koncowe">
+
+</head>
+
+<body>
+
+    <div id="licznik" class="licznik-banner">
+        <span class="licznik-etykieta">GUESSES</span>
+        <div class="licznik-tablica" aria-live="polite">
+            <span class="licznik-wartosc">0/7</span>
+        </div>
+    </div>
+
+    <main class="gra" aria-label="FOOTYdle Top 5">
+        <header class="gora-gry">
+            <div class="dymek-pixel">
+                <div class="dymek-instrukcja">
+                    <h1>How to play</h1>
+                    <p>Find the football club<br>
+                        in seven guesses.<br>
+                        Use the clues!<br>
+                    </p>
+                </div>
+            </div>
+            <a class="powrot-menu" href="../index.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter"
+                    aria-hidden="true">
+                    <path d="M3 11 12 3l9 8M6 9v12h12V9M10 21v-6h4v6"/>
+                </svg>
+                <span>BACK TO MENU</span>
+            </a>
+        </header>
+
+        <!-- ======================================
+             3. WYSZUKIWARKA KLUBÓW
+             ====================================== -->
+
+        <div class="panel-wpisywania">
+
+            <!-- IKONA LUPY -->
+
+            <svg
+                class="ikona-lupy"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+                aria-hidden="true"
+            >
+
+                <circle cx="10" cy="10" r="6.5"/>
+                <path d="m15 15 6 6"/>
+
+            </svg>
+
+
+            <!-- POLE WPISYWANIA -->
+
+            <input
+                id="nazwaKlubu"
+                type="text"
+                placeholder="Enter the club name..."
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                role="combobox"
+                aria-label="Club name"
+                aria-autocomplete="list"
+                aria-controls="podpowiedzi"
+                aria-expanded="false"
+            >
+
+
+            <!-- LISTA PODPOWIEDZI -->
+
+            <div id="podpowiedzi" role="listbox" aria-label="Matching clubs"></div>
+
+        </div>
+
+
+        <!-- ======================================
+             4. NAGŁÓWKI TABELI
+             ====================================== -->
+
+        <div class="naglowki">
+
+            <!-- CLUB NAME -->
+
+            <div class="naglowek">
+
+                <i data-lucide="shield"></i>
+
+                <span>Club Name</span>
+
+            </div>
+
+
+            <!-- COUNTRY -->
+
+            <div class="naglowek">
+
+                <i data-lucide="flag"></i>
+
+                <span>Country</span>
+
+            </div>
+
+
+            <!-- CITY -->
+
+            <div class="naglowek">
+
+                <i data-lucide="map-pin"></i>
+
+                <span>City</span>
+
+            </div>
+
+
+            <!-- CAPACITY -->
+
+            <div class="naglowek">
+
+                <svg
+                    viewBox="0 0 32 32"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="square"
+                    stroke-linejoin="miter"
+                    aria-hidden="true"
+                >
+
+                    <ellipse cx="16" cy="12" rx="12" ry="6"/>
+
+                    <path
+                        d="M4 12v10c0 3.5 5.4 6 12 6s12-2.5 12-6V12"
+                    />
+
+                    <ellipse cx="16" cy="12" rx="6.5" ry="3"/>
+
+                    <path
+                        d="M9 10l-3-4M23 10l3-4M12 12h8M16 9v6M10 21h12"
+                    />
+
+                </svg>
+
+                <span>Capacity</span>
+
+            </div>
+
+
+            <!-- VALUE -->
+
+            <div class="naglowek">
+
+                <svg
+                    viewBox="0 0 32 32"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="square"
+                    stroke-linejoin="miter"
+                    aria-hidden="true"
+                >
+
+                    <ellipse cx="16" cy="7" rx="11" ry="4"/>
+
+                    <path
+                        d="M5 7v6c0 2.2 4.9 4 11 4s11-1.8 11-4V7"
+                    />
+
+                    <path
+                        d="M5 13v6c0 2.2 4.9 4 11 4s11-1.8 11-4v-6"
+                    />
+
+                    <path
+                        d="M5 19v6c0 2.2 4.9 4 11 4s11-1.8 11-4v-6"
+                    />
+
+                </svg>
+
+                <span>Value</span>
+
+            </div>
+
+
+            <!-- DISTANCE -->
+
+            <div class="naglowek">
+
+                <svg
+                    viewBox="0 0 32 32"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="square"
+                    stroke-linejoin="miter"
+                    aria-hidden="true"
+                >
+
+                    <path
+                        d="M12 9c0 4-5 9-5 9S2 13 2 9a5 5 0 0 1 10 0Z"
+                    />
+
+                    <circle cx="7" cy="9" r="1.5"/>
+
+                    <path
+                        d="M30 7c0 4-5 9-5 9s-5-5-5-9a5 5 0 0 1 10 0Z"
+                    />
+
+                    <circle cx="25" cy="7" r="1.5"/>
+
+                    <path
+                        d="M8 22c4-5 9 3 14-2s-2-5 3-9"
+                        stroke-dasharray="2.5 3"
+                    />
+
+                </svg>
+
+                <span>Distance</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- ======================================
+             5. HISTORIA PRÓB
+             ====================================== -->
+
+        <div id="historia"></div>
+
+    </main>
+
+
+    <!-- ======================================
+         6. BIBLIOTEKA IKON LUCIDE
+         ====================================== -->
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+    <script>
+        if (typeof lucide !== "undefined") {
+            lucide.createIcons();
+        }
+    </script>
+
+
+    <!-- ======================================
+         7. LOGIKA GRY
+         ====================================== -->
+
+    <script src="./Skrypt.js?v=ekrany-koncowe"></script>
+
+</body>
+</html>
