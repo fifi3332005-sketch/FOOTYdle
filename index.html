@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    >
+
+    <title>FOOTYdle — Arcade Menu</title>
+
+    <!-- CZCIONKA PIXEL ART -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- STYLE MENU -->
+    <link rel="stylesheet" href="./menu.css?v=bez-przewijania-na-boki">
+    <link rel="preload" as="image" href="./menu-mobile-bg.png"
+        media="(max-width: 768px), (max-height: 540px) and (hover: none) and (pointer: coarse)">
+    <link rel="preload" as="image" href="./top5-bg.png" fetchpriority="low">
+    <link rel="preload" as="image" href="./european-bg.png" fetchpriority="low">
+    <link rel="preload" as="image" href="./english-bg.png" fetchpriority="low">
+    <link rel="preload" as="image" href="./polish-bg.png" fetchpriority="low">
+    <script src="./menu.js?v=mobile-005" defer></script>
+</head>
+
+<body>
+
+    <main class="menu">
+
+        <!-- AUTOMAT ARCADE -->
+        <div class="automat">
+
+            <!-- EKRAN AUTOMATU -->
+            <section class="ekran-menu" aria-label="Game menu">
+
+                <!-- NAGŁÓWEK -->
+                <h1 id="tytul-menu" class="menu-tytul">
+                    SELECT GAME MODE
+                </h1>
+
+                <!-- KAFELKI WYBORU TRYBU -->
+                <nav id="tryby-glowne" class="tryby" aria-label="Game modes">
+
+                    <!-- RANKED -->
+                    <div class="kafelek ranked">
+
+                        <span class="nazwa-trybu" aria-label="RANKED">
+                            <span aria-hidden="true">R</span><span aria-hidden="true">A</span><span aria-hidden="true">N</span><span aria-hidden="true">K</span><span aria-hidden="true">E</span><span aria-hidden="true">D</span>
+                        </span>
+
+                        <span class="status">
+                            COMING SOON
+                        </span>
+
+                    </div>
+
+                    <!-- CLASSIC -->
+                    <a href="./CLASSIC/" class="kafelek classic">
+
+                        <span class="nazwa-trybu" aria-label="CLASSIC">
+                            <span aria-hidden="true">C</span><span aria-hidden="true">L</span><span aria-hidden="true">A</span><span aria-hidden="true">S</span><span aria-hidden="true">S</span><span aria-hidden="true">I</span><span aria-hidden="true">C</span>
+                        </span>
+
+                    </a>
+
+                    <!-- MORE MODES -->
+                    <button
+                        id="otworz-podmenu"
+                        class="kafelek more-modes"
+                        type="button"
+                        aria-controls="podmenu-trybow"
+                        aria-expanded="false"
+                    >
+
+                        <span class="nazwa-trybu" aria-label="MORE MODES">
+                            <span aria-hidden="true">M</span><span aria-hidden="true">O</span><span aria-hidden="true">R</span><span aria-hidden="true">E</span><span aria-hidden="true">&nbsp;</span><span aria-hidden="true">M</span><span aria-hidden="true">O</span><span aria-hidden="true">D</span><span aria-hidden="true">E</span><span aria-hidden="true">S</span>
+                        </span>
+
+                    </button>
+
+                </nav>
+
+                <div id="podmenu-trybow" class="podmenu-trybow" hidden>
+                    <div class="naglowek-podmenu">
+                        <h2 class="menu-tytul">SELECT GAME MODE</h2>
+                    </div>
+
+                    <nav class="tryby tryby-dodatkowe" aria-label="More game modes">
+                        <a class="kafelek kafelek-dodatkowy kafelek-top" href="./TOP%205/" aria-label="Top 5">
+                            <span class="nazwa-trybu" aria-hidden="true"><span>T</span><span>O</span><span>P</span><span>&nbsp;</span><span>5</span></span>
+                        </a>
+                        <a class="kafelek kafelek-dodatkowy kafelek-european" href="./EUROPE/" aria-label="European">
+                            <span class="nazwa-trybu" aria-hidden="true"><span>E</span><span>U</span><span>R</span><span>O</span><span>P</span><span>E</span><span>A</span><span>N</span></span>
+                        </a>
+                        <button id="wroc-do-menu" class="wroc-do-menu" type="button" aria-label="Back to main menu">
+                            <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+                                <path d="M76 8 H64 V16 H52 V26 H40 V36 H28 V44 H20 V56 H28 V64 H40 V74 H52 V84 H64 V92 H76 V80 H68 V68 H60 V58 H52 V42 H60 V32 H68 V20 H76Z"/>
+                            </svg>
+                        </button>
+                        <a class="kafelek kafelek-dodatkowy kafelek-english" href="./ENGLISH/" aria-label="English">
+                            <span class="nazwa-trybu" aria-hidden="true"><span>E</span><span>N</span><span>G</span><span>L</span><span>I</span><span>S</span><span>H</span></span>
+                        </a>
+                        <a class="kafelek kafelek-dodatkowy kafelek-polish" href="./POLISH/" aria-label="Polish">
+                            <span class="nazwa-trybu" aria-hidden="true"><span>P</span><span>O</span><span>L</span><span>I</span><span>S</span><span>H</span></span>
+                        </a>
+                    </nav>
+                </div>
+
+            </section>
+
+        </div>
+
+        <button id="wroc-do-menu-mobilny" class="wroc-do-menu wroc-do-menu-mobilny"
+            type="button">
+            <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+                <path d="M76 8 H64 V16 H52 V26 H40 V36 H28 V44 H20 V56 H28 V64 H40 V74 H52 V84 H64 V92 H76 V80 H68 V68 H60 V58 H52 V42 H60 V32 H68 V20 H76Z"/>
+            </svg>
+            <span>BACK TO MENU</span>
+        </button>
+
+    </main>
+</body>
+</html>

@@ -1,0 +1,895 @@
+
+/* =========================================
+   FOOTYdle â PIXEL ART ARCADE MENU
+   ========================================= */
+
+/* 1. BAZA */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    background: #04120b;
+}
+
+body {
+    height: 100dvh;
+    overflow: hidden;
+
+    font-family: "Press Start 2P", monospace;
+    color: #ffffff;
+
+    background: radial-gradient(
+        ellipse at 50% 45%,
+        #103a20 0%,
+        #061b10 54%,
+        #020805 100%
+    );
+}
+
+/* 2. AUTOMAT ARCADE */
+
+.menu {
+    --grafika-menu: url("./menu_bg.png");
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    overflow: hidden;
+
+    display: grid;
+    place-items: center;
+
+    background:
+        var(--grafika-menu) center / 100% 100% no-repeat,
+        radial-gradient(ellipse at 50% 48%, rgba(35, 245, 93, 0.15), transparent 70%);
+}
+
+.automat {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    container-type: inline-size;
+}
+
+@media (max-width: 768px), (max-height: 540px) and (hover: none) and (pointer: coarse) {
+    html {
+        --grafika-menu-mobilnego: url("./menu-mobile-bg.png");
+        background: var(--grafika-menu-mobilnego) center top / 100% 106% no-repeat;
+        overflow: hidden;
+        overscroll-behavior-x: none;
+        touch-action: pan-y pinch-zoom;
+        scrollbar-width: none;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+        display: none;
+    }
+
+    .menu {
+        --grafika-menu: var(--grafika-menu-mobilnego);
+        width: auto;
+        height: auto;
+        background-position: center top, center;
+        background-size: 100% 106%, auto;
+    }
+}
+
+/* 3. EKRAN AUTOMATU */
+
+.ekran-menu {
+    position: absolute;
+
+    top: calc(21% + 10px);
+    left: 17%;
+
+    width: 66%;
+    height: 48%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(6px, 1.5vh, 18px);
+
+    z-index: 2;
+}
+
+/* 4. SELECT GAME MODE */
+
+.menu-tytul {
+    flex: none;
+
+    margin: 0;
+    padding: 4px 0;
+
+    color: #ffdc55;
+
+    font-family: "Press Start 2P", monospace;
+    font-size: clamp(10px, 2.1cqw, 28px);
+    font-weight: 400;
+    line-height: 1.5;
+
+    white-space: nowrap;
+    text-align: center;
+
+    -webkit-text-stroke: 1px #33200a;
+
+    text-shadow:
+        2px 2px 0 #d77813,
+        4px 4px 0 #753009,
+        6px 6px 0 #000000;
+
+    animation:
+        miganie-tytulu 2.2s ease-in-out infinite;
+}
+
+@keyframes miganie-tytulu {
+    0%, 100% {
+        opacity: 1;
+        filter: brightness(1.3);
+    }
+
+    50% {
+        opacity: 0.72;
+        filter: brightness(0.95);
+    }
+}
+
+
+/* 5. KAFELKI â UKĹAD PIONOWY */
+
+.tryby {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: clamp(4px, 1vh, 12px);
+
+    width: 100%;
+    margin: 0;
+}
+
+/* 6. WSPĂLNY WYGLÄD KAFELKĂW */
+
+.tryby .kafelek {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 auto;
+
+    width: 75%;
+    height: min(95px, 11vh);
+    box-sizing: border-box;
+    align-self: center;
+    appearance: none;
+    -webkit-appearance: none;
+    line-height: normal;
+    text-align: center;
+    vertical-align: middle;
+
+    min-width: 0;
+    min-height: 0;
+
+    margin: 0;
+    padding: 8px 14px;
+
+    gap: 5px;
+
+    border: 5px solid #9dc4e0;
+    border-radius: 0;
+
+    background: #071c37;
+    background-origin: border-box;
+
+    color: #ffffff;
+
+    font-family: inherit;
+    text-decoration: none;
+
+    box-shadow:
+        inset 0 0 0 4px #153b61,
+        inset 0 8px 0 #2c547c;
+
+    clip-path: polygon(
+        12px 0,
+        calc(100% - 12px) 0,
+        calc(100% - 12px) 4px,
+        calc(100% - 6px) 4px,
+        calc(100% - 6px) 12px,
+        100% 12px,
+
+        100% calc(100% - 12px),
+        calc(100% - 6px) calc(100% - 12px),
+        calc(100% - 6px) calc(100% - 4px),
+        calc(100% - 12px) calc(100% - 4px),
+        calc(100% - 12px) 100%,
+
+        12px 100%,
+        12px calc(100% - 4px),
+        6px calc(100% - 4px),
+        6px calc(100% - 12px),
+        0 calc(100% - 12px),
+
+        0 12px,
+        6px 12px,
+        6px 4px,
+        12px 4px
+    );
+
+    transition: filter 0.18s ease;
+}
+
+/* 7. NAPISY NA KAFELKACH */
+
+.nazwa-trybu {
+    display: inline-block;
+
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: clamp(9px, 1.65cqw, 24px);
+    line-height: 1.4;
+
+    text-align: center;
+
+    text-shadow:
+        3px 3px 0 #344e6a,
+        5px 5px 0 #000000;
+}
+
+/* STATUS COMING SOON */
+
+.status {
+    display: block;
+
+    margin: 0;
+    padding: 4px 8px;
+
+    background: #72859a;
+
+    border: 3px solid #c1ceda;
+
+    color: #ffffff;
+
+    font-size: clamp(5px, 0.8cqw, 12px);
+    line-height: 1.4;
+
+    text-align: center;
+
+    box-shadow: 3px 3px 0 #192e45;
+}
+
+/* =========================================
+   8. SEKWENCYJNA ANIMACJA LITER
+
+   RANKED       â START 0 s
+   CLASSIC      â START 2.4 s
+   MORE MODES   â START 5 s
+
+   PEĹNA PÄTLA  â 9 s
+   ========================================= */
+
+/* KolejnoĹÄ kafelkĂłw */
+
+.ranked {
+    --start-fali: 0s;
+}
+
+.classic {
+    --start-fali: 2.4s;
+}
+
+.more-modes {
+    --start-fali: 5s;
+}
+
+/* Animacja kaĹźdej pojedynczej litery */
+
+.nazwa-trybu > span {
+    display: inline-block;
+
+    animation-name: fala-sekwencyjna;
+    animation-duration: 9s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+}
+
+/* OpĂłĹşnienia liter */
+
+.nazwa-trybu > span:nth-child(1) {
+    animation-delay: var(--start-fali);
+}
+
+.nazwa-trybu > span:nth-child(2) {
+    animation-delay: calc(var(--start-fali) + 0.14s);
+}
+
+.nazwa-trybu > span:nth-child(3) {
+    animation-delay: calc(var(--start-fali) + 0.28s);
+}
+
+.nazwa-trybu > span:nth-child(4) {
+    animation-delay: calc(var(--start-fali) + 0.42s);
+}
+
+.nazwa-trybu > span:nth-child(5) {
+    animation-delay: calc(var(--start-fali) + 0.56s);
+}
+
+.nazwa-trybu > span:nth-child(6) {
+    animation-delay: calc(var(--start-fali) + 0.70s);
+}
+
+.nazwa-trybu > span:nth-child(7) {
+    animation-delay: calc(var(--start-fali) + 0.84s);
+}
+
+.nazwa-trybu > span:nth-child(8) {
+    animation-delay: calc(var(--start-fali) + 0.98s);
+}
+
+.nazwa-trybu > span:nth-child(9) {
+    animation-delay: calc(var(--start-fali) + 1.12s);
+}
+
+.nazwa-trybu > span:nth-child(10) {
+    animation-delay: calc(var(--start-fali) + 1.26s);
+}
+
+/* Jeden skok litery w trakcie cyklu */
+
+@keyframes fala-sekwencyjna {
+    0%, 12%, 100% {
+        transform: translateY(0);
+    }
+
+    5% {
+        transform: translateY(-4px);
+    }
+}
+
+/* =========================================
+   9. RANKED â KRWISTA CZERWIEĹ
+   ========================================= */
+
+.tryby .ranked {
+    border-color: #e00020;
+
+    box-shadow:
+        inset 0 0 0 4px #8b0015,
+        inset 0 8px 0 #57000e;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.75),
+            rgba(0, 0, 0, 0.75)
+        ),
+        url("./ranked-bg.png");
+
+    background-position: center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+.ranked .nazwa-trybu {
+    color: #ff243c;
+
+    text-shadow:
+        3px 3px 0 #8b0015,
+        5px 5px 0 #000000;
+}
+
+.ranked:hover {
+    filter:
+        brightness(1.4)
+        drop-shadow(
+            0 0 14px rgba(255, 0, 40, 0.9)
+        );
+}
+
+/* =========================================
+   10. CLASSIC â ZĹOTY PIXEL ART
+   ========================================= */
+
+.tryby :is(.classic, .kafelek-top) {
+    border-color: #ffce37;
+
+    box-shadow:
+        inset 0 0 0 4px #92551d,
+        inset 0 8px 0 #5f391a;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.75),
+            rgba(0, 0, 0, 0.75)
+        ),
+        var(--grafika-kafelka, url("./classic-bg.png"));
+
+    background-position: center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+:is(.classic, .kafelek-top) .nazwa-trybu {
+    color: #ffdc55;
+
+    text-shadow:
+        3px 3px 0 #985016,
+        5px 5px 0 #000000;
+}
+
+:is(.classic, .kafelek-top):hover {
+    filter:
+        brightness(1.35)
+        drop-shadow(
+            0 0 12px rgba(255, 206, 55, 0.8)
+        );
+}
+
+/* =========================================
+   11. MORE MODES â ZIELONY PIXEL ART
+   ========================================= */
+
+.tryby .more-modes,
+.tryby .kafelek-dodatkowy:where(:not(.kafelek-top)) {
+    border-color: #57ed87;
+
+    box-shadow:
+        inset 0 0 0 4px #21864c,
+        inset 0 7px 0 #34a962;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.75),
+            rgba(0, 0, 0, 0.75)
+        ),
+        var(--grafika-kafelka, url("./modes-bg.png"));
+
+    background-position: center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+
+}
+
+.more-modes .nazwa-trybu,
+.kafelek-dodatkowy:where(:not(.kafelek-top)) .nazwa-trybu {
+    margin: 0;
+
+    color: #57ed87;
+
+    font-size: clamp(9px, 1.65cqw, 24px);
+
+    text-shadow:
+        2px 2px 0 #116a39,
+        4px 4px 0 #000000;
+}
+
+.more-modes:hover,
+.kafelek-dodatkowy:where(:not(.kafelek-top)):hover {
+    filter:
+        brightness(1.35)
+        drop-shadow(
+            0 0 12px rgba(50, 255, 115, 0.8)
+        );
+}
+
+/* Ujednolicenie <button> MORE MODES z <a> i <div>.
+   Przegladarki nakladaja na button wlasny styl. */
+.tryby button.kafelek {
+    appearance: none;
+    -webkit-appearance: none;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: none;
+    border-radius: 0;
+    margin: 0;
+    height: min(95px, 11vh);
+    padding: 8px 14px;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+
+/* 13. NAWIGACJA KLAWIATURÄ */
+
+.more-modes:focus-visible,
+.classic:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+}
+
+/* Podmenu w obrębie ekranu automatu */
+.tryby[hidden],
+.podmenu-trybow[hidden] {
+    display: none;
+}
+
+.podmenu-trybow {
+    display: grid;
+    flex: none;
+    gap: clamp(4px, 1vh, 12px);
+    width: 100%;
+    translate: 0 41px;
+}
+
+.naglowek-podmenu {
+    display: grid;
+    place-items: center;
+    min-height: calc(clamp(8px, 1.2cqw, 12px) * 1.5 + 14px);
+}
+
+.tryby-dodatkowe {
+    position: relative;
+}
+
+.wroc-do-menu {
+    --rozmiar-grotu: clamp(88px, 10cqw, 112px);
+    position: absolute;
+    top: calc(50% - 3px);
+    right: calc(87.5% + 20px);
+    z-index: 3;
+    translate: 0 -50%;
+    display: grid;
+    place-items: center;
+    width: var(--rozmiar-grotu);
+    height: var(--rozmiar-grotu);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.wroc-do-menu-mobilny {
+    display: none;
+}
+
+.wroc-do-menu::before {
+    content: "";
+    position: absolute;
+    inset: 5%;
+    background: rgba(3, 10, 20, .22);
+    backdrop-filter: blur(4px);
+    mask-image: radial-gradient(ellipse, #000 35%, transparent 72%);
+    pointer-events: none;
+}
+
+.wroc-do-menu svg {
+    --cien-grotu: drop-shadow(2px 2px 0 #d77813)
+        drop-shadow(2px 2px 0 #753009)
+        drop-shadow(2px 2px 0 #000000);
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: #ffdc55;
+    stroke: #33200a;
+    stroke-width: 4px;
+    filter: var(--cien-grotu)
+        drop-shadow(0 0 3px rgba(255, 236, 147, .95))
+        drop-shadow(0 0 10px rgba(255, 193, 35, .75));
+    transition: translate .18s ease, scale .12s ease, filter .18s ease;
+    pointer-events: none;
+}
+
+.wroc-do-menu:hover svg {
+    translate: -4px 0;
+}
+
+.wroc-do-menu:is(:hover, :focus-visible) svg {
+    filter: var(--cien-grotu) brightness(1.15)
+        drop-shadow(0 0 4px rgba(255, 236, 147, 1))
+        drop-shadow(0 0 13px rgba(255, 193, 35, .9));
+}
+
+.wroc-do-menu:active svg {
+    scale: .94;
+}
+
+.tryby-dodatkowe .nazwa-trybu {
+    font-size: clamp(10px, 1.8cqw, 26px);
+}
+
+.tryby-dodatkowe .kafelek:nth-of-type(1) {
+    --start-fali: 0s;
+}
+
+.tryby-dodatkowe .kafelek:nth-of-type(2) {
+    --start-fali: 2.4s;
+}
+
+.tryby-dodatkowe .kafelek:nth-of-type(3) {
+    --start-fali: 5s;
+}
+
+.tryby-dodatkowe .kafelek:nth-of-type(4) {
+    --start-fali: 7.2s;
+}
+
+.kafelek-top {
+    --grafika-kafelka: url("./top5-bg.png");
+}
+
+.tryby .kafelek-european {
+    --grafika-kafelka: url("./european-bg.png");
+    border-color: #62eeff;
+    box-shadow: inset 0 0 0 4px #1373df, inset 0 8px 0 #13bce9;
+}
+
+.kafelek-european .nazwa-trybu {
+    color: #b6f8ff;
+    text-shadow: 3px 3px 0 #064d9a, 5px 5px 0 #03102d;
+}
+
+.kafelek-european:hover {
+    filter: brightness(1.35) drop-shadow(0 0 12px rgba(44, 217, 255, .8));
+}
+
+.tryby .kafelek-polish {
+    border-color: transparent;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, .75), rgba(0, 0, 0, .75)),
+        var(--grafika-kafelka),
+        var(--kolory-ramki);
+    background-origin: padding-box, padding-box, border-box;
+    background-clip: padding-box, padding-box, border-box;
+    box-shadow: inset 0 0 0 4px #751a29, inset 0 7px 0 #9c2b3c;
+}
+
+.kafelek-polish {
+    --grafika-kafelka: url("./polish-bg.png");
+    --kolory-ramki: linear-gradient(#fff 50%, #dc143c 50%);
+}
+
+.kafelek-english {
+    --grafika-kafelka: url("./english-bg.png");
+    --czerwien-uk: #c8102e;
+    --granat-uk: #012169;
+    --flaga-uk:
+        linear-gradient(90deg, transparent 44%, var(--czerwien-uk) 44% 56%, transparent 56%),
+        linear-gradient(transparent 40%, var(--czerwien-uk) 40% 60%, transparent 60%),
+        linear-gradient(90deg, transparent 40%, #fff 40% 60%, transparent 60%),
+        linear-gradient(transparent 33%, #fff 33% 67%, transparent 67%),
+        linear-gradient(to bottom right, transparent 44%, #fff 44% 47%, var(--czerwien-uk) 47% 50%, #fff 50% 56%, transparent 56%),
+        linear-gradient(to bottom left, transparent 44%, #fff 44% 50%, var(--czerwien-uk) 50% 53%, #fff 53% 56%, transparent 56%),
+        linear-gradient(var(--granat-uk), var(--granat-uk));
+}
+
+.tryby .kafelek-english {
+    border-color: transparent;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, .75), rgba(0, 0, 0, .75)),
+        var(--grafika-kafelka),
+        var(--flaga-uk);
+    background-origin:
+        padding-box, padding-box,
+        border-box, border-box, border-box, border-box, border-box, border-box, border-box;
+    background-clip:
+        padding-box, padding-box,
+        border-box, border-box, border-box, border-box, border-box, border-box, border-box;
+    box-shadow: inset 0 0 0 4px #0e2458, inset 0 7px 0 #24386d;
+}
+
+.kafelek-english:hover {
+    filter: brightness(1.35) drop-shadow(0 0 12px rgba(145, 180, 255, .65));
+}
+
+.kafelek-polish .nazwa-trybu > span,
+.kafelek-english .nazwa-trybu > span {
+    text-shadow: none;
+    filter: drop-shadow(3px 3px #751a29) drop-shadow(2px 2px #000);
+}
+
+.kafelek-polish .nazwa-trybu > span {
+    background-image: var(--kolory-ramki);
+    background-clip: text;
+    color: transparent;
+}
+
+.kafelek-english .nazwa-trybu > span {
+    color: #fff;
+    filter: drop-shadow(3px 3px #142754) drop-shadow(2px 2px #000);
+}
+
+.kafelek-english .nazwa-trybu > span:nth-child(3n + 2) {
+    color: var(--czerwien-uk);
+}
+
+.kafelek-english .nazwa-trybu > span:nth-child(3n) {
+    color: var(--granat-uk);
+    -webkit-text-stroke: .6px #b2c8ff;
+}
+
+.kafelek-dodatkowy:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -5px;
+}
+
+.wroc-do-menu:focus-visible {
+    outline: none;
+}
+
+/* =========================================
+   14. MNIEJSZE EKRANY
+   ========================================= */
+
+@media (max-width: 768px), (max-height: 540px) {
+    .menu-tytul {
+        font-size: clamp(9px, 2.4cqw, 18px);
+        -webkit-text-stroke: 0;
+        text-shadow: 1px 1px #000;
+    }
+
+    .naglowek-podmenu .menu-tytul {
+        font-size: clamp(7px, 2.2cqw, 18px);
+    }
+
+    .wroc-do-menu {
+        --rozmiar-grotu: clamp(44px, calc(20vw - 20px), 88px);
+        right: calc(95% + 20px);
+    }
+
+    .tryby .kafelek {
+        padding: 2px 4px;
+        gap: 2px;
+        border-width: 2px;
+    }
+
+    .tryby .kafelek:where(:not(button)) {
+        width: 90%;
+    }
+
+    .tryby .nazwa-trybu {
+        font-size: clamp(8px, 2.1cqw, 14px);
+        text-shadow: 1px 1px #000;
+    }
+
+    .tryby-dodatkowe .nazwa-trybu {
+        font-size: clamp(9px, 2.25cqw, 15px);
+    }
+
+    .kafelek-polish .nazwa-trybu > span,
+    .kafelek-english .nazwa-trybu > span {
+        filter: drop-shadow(1px 1px #000);
+    }
+
+    .status {
+        padding: 2px;
+        border-width: 1px;
+        font-size: clamp(7px, 1.4cqw, 10px);
+        box-shadow: none;
+    }
+}
+
+@media (max-width: 768px),
+       (max-height: 540px) and (hover: none) and (pointer: coarse) {
+    .ekran-menu {
+        --odstep-kafelkow: clamp(10px, 1.8dvh, 18px);
+        width: 96%;
+        left: 2%;
+    }
+
+    #tytul-menu,
+    .naglowek-podmenu .menu-tytul {
+        font-size: clamp(12px, 4vw, 22px);
+    }
+
+    #tytul-menu {
+        translate: 0 -20px;
+    }
+
+    .naglowek-podmenu .menu-tytul {
+        translate: 0 -10px;
+    }
+
+    .podmenu-trybow {
+        gap: clamp(6px, 1.5vh, 18px);
+        /* Wyrównaj układ do menu głównego, potem podnieś podmenu o 15 px. */
+        translate: 0 calc((min(95px, 11vh) + var(--odstep-kafelkow)) / 2 - 15px);
+    }
+
+    .naglowek-podmenu {
+        min-height: 0;
+    }
+
+    .wroc-do-menu {
+        display: none;
+    }
+
+    .menu:has(#podmenu-trybow:not([hidden])) > .wroc-do-menu-mobilny {
+        --rozmiar-grotu: 28px;
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        top: max(8px, env(safe-area-inset-top));
+        left: max(8px, env(safe-area-inset-left));
+        right: auto;
+        width: auto;
+        min-width: 44px;
+        height: 44px;
+        padding-inline: 4px 8px;
+        translate: none;
+        touch-action: manipulation;
+    }
+
+    .wroc-do-menu-mobilny::before {
+        inset-inline: 2px auto;
+        width: calc(var(--rozmiar-grotu) - 4px);
+    }
+
+    .wroc-do-menu-mobilny svg {
+        flex: none;
+        top: -4px;
+        width: var(--rozmiar-grotu);
+        height: var(--rozmiar-grotu);
+    }
+
+    .wroc-do-menu-mobilny span {
+        position: relative;
+        color: #ffdc55;
+        font: 400 7px / 1.4 "Press Start 2P", monospace;
+        text-shadow: 1px 1px #d77813, 2px 2px #753009, 3px 3px #000;
+        white-space: nowrap;
+    }
+
+    #tryby-glowne,
+    .tryby-dodatkowe {
+        width: 100%;
+        gap: var(--odstep-kafelkow);
+    }
+
+    #tryby-glowne > .kafelek,
+    .tryby-dodatkowe > .kafelek {
+        width: 94%;
+    }
+
+    #tryby-glowne .nazwa-trybu,
+    .tryby-dodatkowe .nazwa-trybu {
+        font-size: clamp(16px, 4.2cqw, 28px);
+    }
+}
+
+/* 15. OGRANICZENIE ANIMACJI */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .menu-tytul,
+    .nazwa-trybu > span {
+        animation: none;
+    }
+
+    .wroc-do-menu svg {
+        transition: none;
+    }
+
+    .wroc-do-menu:hover svg {
+        translate: none;
+    }
+
+    .wroc-do-menu:active svg {
+        scale: none;
+    }
+}
