@@ -563,10 +563,6 @@ body {
     cursor: pointer;
 }
 
-.wroc-do-menu-mobilny {
-    display: none;
-}
-
 .wroc-do-menu::before {
     content: "";
     position: absolute;
@@ -817,42 +813,6 @@ body {
 
     .wroc-do-menu {
         display: none;
-    }
-
-    .menu:has(#podmenu-trybow:not([hidden])) > .wroc-do-menu-mobilny {
-        --rozmiar-grotu: 28px;
-        display: flex;
-        align-items: center;
-        gap: 2px;
-        top: max(8px, env(safe-area-inset-top));
-        left: max(8px, env(safe-area-inset-left));
-        right: auto;
-        width: auto;
-        min-width: 44px;
-        height: 44px;
-        padding-inline: 4px 8px;
-        translate: none;
-        touch-action: manipulation;
-    }
-
-    .wroc-do-menu-mobilny::before {
-        inset-inline: 2px auto;
-        width: calc(var(--rozmiar-grotu) - 4px);
-    }
-
-    .wroc-do-menu-mobilny svg {
-        flex: none;
-        top: -4px;
-        width: var(--rozmiar-grotu);
-        height: var(--rozmiar-grotu);
-    }
-
-    .wroc-do-menu-mobilny span {
-        position: relative;
-        color: #ffdc55;
-        font: 400 7px / 1.4 "Press Start 2P", monospace;
-        text-shadow: 1px 1px #d77813, 2px 2px #753009, 3px 3px #000;
-        white-space: nowrap;
     }
 
     #tryby-glowne,
