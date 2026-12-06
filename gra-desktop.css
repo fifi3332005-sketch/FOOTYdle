@@ -1,0 +1,468 @@
+/* Wspólne wymiary desktopowe pięciu trybów. Skalujemy stałe wymiary,
+   a wartości zależne od ekranu oraz proporcje siatki zachowujemy. */
+@media (width > 768px) and (hover: hover) and (pointer: fine) {
+    :root {
+        font-size: 115%;
+        --kolumny: 218.5px repeat(5, minmax(0, 1fr));
+        --odstep-kolumn: 10.35px;
+    }
+
+    body {
+        padding: max(18.4px, env(safe-area-inset-top))
+            max(13.8px, env(safe-area-inset-right))
+            max(27.6px, env(safe-area-inset-bottom))
+            max(13.8px, env(safe-area-inset-left));
+    }
+
+    .gra {
+        gap: 16.1px;
+        max-width: 1322.5px;
+    }
+
+    .gora-gry {
+        grid-template-columns: minmax(0, clamp(204.7px, 36vw, 299px));
+    }
+
+    .gora-gry > * {
+        margin-top: 23px;
+    }
+
+    .dymek-pixel {
+        --ksztalt-dymku: polygon(
+            20.7px 0,
+            calc(100% - 20.7px) 0,
+            calc(100% - 20.7px) 4.6px,
+            calc(100% - 11.5px) 4.6px,
+            calc(100% - 11.5px) 10.35px,
+            calc(100% - 5.75px) 10.35px,
+            calc(100% - 5.75px) 18.4px,
+            100% 18.4px,
+            100% calc(100% - 18.4px),
+            calc(100% - 5.75px) calc(100% - 18.4px),
+            calc(100% - 5.75px) calc(100% - 10.35px),
+            calc(100% - 11.5px) calc(100% - 10.35px),
+            calc(100% - 11.5px) calc(100% - 4.6px),
+            calc(100% - 20.7px) calc(100% - 4.6px),
+            calc(100% - 20.7px) 100%,
+            20.7px 100%,
+            20.7px calc(100% - 4.6px),
+            11.5px calc(100% - 4.6px),
+            11.5px calc(100% - 10.35px),
+            5.75px calc(100% - 10.35px),
+            5.75px calc(100% - 18.4px),
+            0 calc(100% - 18.4px),
+            0 18.4px,
+            5.75px 18.4px,
+            5.75px 10.35px,
+            11.5px 10.35px,
+            11.5px 4.6px,
+            20.7px 4.6px
+        );
+        padding: 3.45px;
+        filter: drop-shadow(3.45px 3.45px #071c37);
+    }
+
+    .dymek-instrukcja {
+        padding: 13.8px 18.4px;
+    }
+
+    .dymek-instrukcja h1 {
+        margin: 0 0 4.6px;
+    }
+
+    .licznik-banner {
+        top: 27.6px;
+        right: 58.65px;
+        gap: 5.75px;
+        width: 186.3px;
+    }
+
+    .licznik-etykieta {
+        font-size: clamp(12.65px, 1.15vw, 17.25px);
+        text-shadow: 2.3px 2.3px 0 #823c00, 4.6px 4.6px 0 #000;
+    }
+
+    .licznik-tablica {
+        border-width: 4.6px;
+        box-shadow: inset 0 0 0 3.45px #21864c, 4.6px 4.6px 0 #092817;
+        clip-path: polygon(
+            10.35px 0, calc(100% - 10.35px) 0,
+            calc(100% - 10.35px) 4.6px, calc(100% - 4.6px) 4.6px,
+            calc(100% - 4.6px) 10.35px, 100% 10.35px,
+            100% calc(100% - 10.35px), calc(100% - 4.6px) calc(100% - 10.35px),
+            calc(100% - 4.6px) calc(100% - 4.6px), calc(100% - 10.35px) calc(100% - 4.6px),
+            calc(100% - 10.35px) 100%, 10.35px 100%,
+            10.35px calc(100% - 4.6px), 4.6px calc(100% - 4.6px),
+            4.6px calc(100% - 10.35px), 0 calc(100% - 10.35px),
+            0 10.35px, 4.6px 10.35px,
+            4.6px 4.6px, 10.35px 4.6px
+        );
+        width: 186.3px;
+        height: 81.65px;
+    }
+
+    .licznik-wartosc {
+        font-size: clamp(25.3px, 2.645vw, 39.1px);
+        letter-spacing: 2.3px;
+        text-shadow: 3.45px 3.45px 0 #007b26, 5.75px 5.75px 0 #000;
+    }
+
+    .panel-wpisywania {
+        --wysokosc-pola: 69px;
+        width: min(58%, 722.2px);
+        margin-top: 51.75px;
+    }
+
+    #nazwaKlubu {
+        border-width: 5.75px;
+        box-shadow: inset 0 0 0 3.45px #21864c;
+        clip-path: polygon(
+            11.5px 0,
+            calc(100% - 11.5px) 0,
+            calc(100% - 11.5px) 5.75px,
+            calc(100% - 5.75px) 5.75px,
+            calc(100% - 5.75px) 11.5px,
+            100% 11.5px,
+            100% calc(100% - 11.5px),
+            calc(100% - 5.75px) calc(100% - 11.5px),
+            calc(100% - 5.75px) calc(100% - 5.75px),
+            calc(100% - 11.5px) calc(100% - 5.75px),
+            calc(100% - 11.5px) 100%,
+            11.5px 100%,
+            11.5px calc(100% - 5.75px),
+            5.75px calc(100% - 5.75px),
+            5.75px calc(100% - 11.5px),
+            0 calc(100% - 11.5px),
+            0 11.5px,
+            5.75px 11.5px,
+            5.75px 5.75px,
+            11.5px 5.75px
+        );
+        padding: 11.5px 23px 11.5px 78.2px;
+        font: 400 clamp(13.8px, 1.38vw, 19.55px) / 1 var(--pixel);
+    }
+
+    :focus-visible {
+        outline: 2.3px solid #fff;
+        outline-offset: 2.3px;
+    }
+
+    .ikona-lupy {
+        left: 26.45px;
+        width: 34.5px;
+        height: 34.5px;
+    }
+
+    #podpowiedzi {
+        top: calc(100% + 6.9px);
+        max-height: min(276px, 38vh);
+        border-width: 3.45px;
+        box-shadow: 4.6px 4.6px 0 #21864c;
+        clip-path: polygon(
+            10.35px 0, calc(100% - 10.35px) 0,
+            calc(100% - 10.35px) 4.6px, calc(100% - 4.6px) 4.6px,
+            calc(100% - 4.6px) 10.35px, 100% 10.35px,
+            100% calc(100% - 10.35px), calc(100% - 4.6px) calc(100% - 10.35px),
+            calc(100% - 4.6px) calc(100% - 4.6px), calc(100% - 10.35px) calc(100% - 4.6px),
+            calc(100% - 10.35px) 100%, 10.35px 100%,
+            10.35px calc(100% - 4.6px), 4.6px calc(100% - 4.6px),
+            4.6px calc(100% - 10.35px), 0 calc(100% - 10.35px),
+            0 10.35px, 4.6px 10.35px,
+            4.6px 4.6px, 10.35px 4.6px
+        );
+    }
+
+    .podpowiedz {
+        gap: 11.5px;
+        min-height: 50.6px;
+        padding: 8.05px 13.8px;
+        border-bottom-width: 2.3px;
+    }
+
+    .podpowiedz:has(.liga-podpowiedzi) {
+        gap: 0 13.8px;
+    }
+
+    .podpowiedz:hover,
+    .podpowiedz:focus-visible,
+    .podpowiedz[aria-selected="true"] {
+        outline-offset: -3.45px;
+    }
+
+    .flaga-podpowiedzi {
+        flex: 0 0 32.2px;
+    }
+
+    .flaga-podpowiedzi img,
+    .flaga img {
+        max-width: 41.4px;
+    }
+
+    .naglowki,
+    .wiersz {
+        width: min(90vw, calc(100% - 18.4px));
+    }
+
+    .naglowki {
+        margin-top: 11.5px;
+        min-height: 69px;
+        padding: 8.05px 13.8px;
+    }
+
+    .wiersz {
+        height: 80.5px;
+        padding: 5.75px 8.05px;
+    }
+
+    .naglowki,
+    .wiersz {
+        border-width: 4.6px;
+        box-shadow: inset 0 0 0 3.45px #21864c, 5.75px 5.75px 0 #092817;
+        clip-path: polygon(
+            10.35px 0,
+            calc(100% - 10.35px) 0,
+            calc(100% - 10.35px) 4.6px,
+            calc(100% - 4.6px) 4.6px,
+            calc(100% - 4.6px) 10.35px,
+            100% 10.35px,
+            100% calc(100% - 10.35px),
+            calc(100% - 4.6px) calc(100% - 10.35px),
+            calc(100% - 4.6px) calc(100% - 4.6px),
+            calc(100% - 10.35px) calc(100% - 4.6px),
+            calc(100% - 10.35px) 100%,
+            10.35px 100%,
+            10.35px calc(100% - 4.6px),
+            4.6px calc(100% - 4.6px),
+            4.6px calc(100% - 10.35px),
+            0 calc(100% - 10.35px),
+            0 10.35px,
+            4.6px 10.35px,
+            4.6px 4.6px,
+            10.35px 4.6px
+        );
+    }
+
+    .naglowek {
+        gap: 4.6px;
+        font: 400 clamp(9.2px, 0.8625vw, 12.65px) / 1.45 var(--pixel);
+    }
+
+    .naglowek svg {
+        width: 25.3px;
+        height: 25.3px;
+    }
+
+    #historia {
+        gap: 13.8px;
+    }
+
+    .nazwa-klubu {
+        padding: 4.6px 2.3px;
+        font: 400 clamp(11.5px, 1.15vw, 16.1px) / 1.45 var(--pixel);
+    }
+
+    .komorka {
+        border-width: 4.6px;
+        box-shadow: inset 0 0 0 2.3px #21864c;
+        clip-path: polygon(
+            6.9px 0,
+            calc(100% - 6.9px) 0,
+            calc(100% - 6.9px) 3.45px,
+            calc(100% - 3.45px) 3.45px,
+            calc(100% - 3.45px) 6.9px,
+            100% 6.9px,
+            100% calc(100% - 6.9px),
+            calc(100% - 3.45px) calc(100% - 6.9px),
+            calc(100% - 3.45px) calc(100% - 3.45px),
+            calc(100% - 6.9px) calc(100% - 3.45px),
+            calc(100% - 6.9px) 100%,
+            6.9px 100%,
+            6.9px calc(100% - 3.45px),
+            3.45px calc(100% - 3.45px),
+            3.45px calc(100% - 6.9px),
+            0 calc(100% - 6.9px),
+            0 6.9px,
+            3.45px 6.9px,
+            3.45px 3.45px,
+            6.9px 3.45px
+        );
+        gap: 9.2px;
+        height: 52.9px;
+        padding: 4.6px;
+        font: 400 clamp(10.35px, 1.035vw, 14.95px) / 1.2 var(--pixel);
+    }
+
+    .komorka.zielony {
+        box-shadow: inset 0 0 0 2.3px #21864c, 0 0 6.9px rgba(82,245,109,.25);
+    }
+
+    .komorka.czerwony,
+    .komorka.odleglosc {
+        box-shadow: inset 0 0 0 2.3px var(--cien-blednej-odpowiedzi), 0 0 6.9px rgba(255,101,120,.25);
+    }
+
+    .strzalka {
+        width: 18.4px;
+        height: 18.4px;
+    }
+
+    .ekran-wygranej,
+    .ekran-przegranej {
+        padding: 18.4px;
+    }
+
+    .okno-wygranej,
+    .okno-przegranej {
+        border-width: 6.9px;
+        clip-path: polygon(
+            18.4px 0, calc(100% - 18.4px) 0,
+            calc(100% - 18.4px) 4.6px, calc(100% - 9.2px) 4.6px,
+            calc(100% - 9.2px) 9.2px, calc(100% - 4.6px) 9.2px,
+            calc(100% - 4.6px) 18.4px, 100% 18.4px,
+            100% calc(100% - 18.4px), calc(100% - 4.6px) calc(100% - 18.4px),
+            calc(100% - 4.6px) calc(100% - 9.2px), calc(100% - 9.2px) calc(100% - 9.2px),
+            calc(100% - 9.2px) calc(100% - 4.6px), calc(100% - 18.4px) calc(100% - 4.6px),
+            calc(100% - 18.4px) 100%, 18.4px 100%,
+            18.4px calc(100% - 4.6px), 9.2px calc(100% - 4.6px),
+            9.2px calc(100% - 9.2px), 4.6px calc(100% - 9.2px),
+            4.6px calc(100% - 18.4px), 0 calc(100% - 18.4px),
+            0 18.4px, 4.6px 18.4px,
+            4.6px 9.2px, 9.2px 9.2px,
+            9.2px 4.6px, 18.4px 4.6px
+        );
+        max-width: 874px;
+        min-height: min(529px, 100%);
+        gap: 23px;
+        padding: 32.2px 32.2px 34.5px;
+    }
+
+    .okno-wygranej::after {
+        box-shadow: inset 0 0 0 8.05px #21864c,inset 0 0 0 13.8px #08652b,inset 0 0 0 17.25px rgba(0,15,7,.9);
+    }
+
+    .okno-przegranej::after {
+        box-shadow: inset 0 0 0 8.05px var(--tlo-menu-koncowego),
+            inset 0 0 0 13.8px var(--cien-menu-koncowego),
+            inset 0 0 0 17.25px rgba(20, 0, 6, .9);
+    }
+
+    .tytul-wygranej,
+    .tytul-porazki {
+        letter-spacing: -2.3px;
+    }
+
+    .okno-wygranej .tytul-wygranej {
+        font-size: clamp(29.9px,5.06vw,55.2px);
+    }
+
+    .okno-przegranej .tytul-porazki {
+        font-size: clamp(29.9px,4.14vw,50.6px);
+    }
+
+    .napis-victory,
+    .napis-game-over {
+        -webkit-text-stroke: 1.15px var(--obrys-napisu-koncowego, #592600);
+    }
+
+    .napis-victory::after,
+    .napis-game-over::after {
+        transform: translate(4.6px, 5.75px);
+        text-shadow: -3.45px -4.6px 0 var(--jasny-cien-napisu-koncowego, #ffad32),
+            -2.3px -3.45px 0 var(--jasny-cien-napisu-koncowego, #ffad32),
+            -1.15px -2.3px 0 var(--srodkowy-cien-napisu-koncowego, #f88426),
+            1.15px 1.15px 0 var(--srodkowy-cien-napisu-koncowego, #c85017),
+            2.3px 2.3px 0 var(--srodkowy-cien-napisu-koncowego, #c85017),
+            3.45px 3.45px 0 var(--ciemny-cien-napisu-koncowego, #8e2c0f),
+            4.6px 4.6px 0 var(--ciemny-cien-napisu-koncowego, #8e2c0f),
+            5.75px 5.75px 0 var(--ciemny-cien-napisu-koncowego, #481809),
+            6.9px 6.9px 0 #120704,
+            8.05px 8.05px 0 #120704;
+    }
+
+    .centrum-wygranej,
+    .centrum-porazki {
+        gap: 13.8px;
+    }
+
+    .wygrany-klub,
+    .przegrany-klub {
+        font-size: clamp(36.8px,5.175vw,55.2px);
+        letter-spacing: 0.575px;
+    }
+
+    .wygrany-klub {
+        text-shadow: 2.3px 2.3px 0 #123a25,4.6px 4.6px 0 #000;
+    }
+
+    .przegrany-klub {
+        text-shadow: 2.3px 2.3px 0 #52101b,4.6px 4.6px 0 #000;
+    }
+
+    .liczba-prob-wygranej,
+    .tekst-porazki {
+        font-size: 26.45px;
+        text-shadow: 2.3px 2.3px 0 #001409;
+    }
+
+    .akcje-koncowe {
+        gap: 11.5px;
+        width: min(100%, 529px);
+    }
+
+    .okno-wygranej button,
+    .menu-koncowe,
+    .okno-przegranej button {
+        border-width: 5.75px;
+        clip-path: polygon(
+            12.65px 0, calc(100% - 12.65px) 0,
+            calc(100% - 12.65px) 5.75px, calc(100% - 5.75px) 5.75px,
+            calc(100% - 5.75px) 12.65px, 100% 12.65px,
+            100% calc(100% - 12.65px), calc(100% - 5.75px) calc(100% - 12.65px),
+            calc(100% - 5.75px) calc(100% - 5.75px), calc(100% - 12.65px) calc(100% - 5.75px),
+            calc(100% - 12.65px) 100%, 12.65px 100%,
+            12.65px calc(100% - 5.75px), 5.75px calc(100% - 5.75px),
+            5.75px calc(100% - 12.65px), 0 calc(100% - 12.65px),
+            0 12.65px, 5.75px 12.65px,
+            5.75px 5.75px, 12.65px 5.75px
+        );
+        width: 345px;
+        min-height: 71.3px;
+        padding: 11.5px 16.1px;
+        font-size: clamp(14.95px,2.07vw,23px);
+    }
+
+    .akcje-koncowe > :is(button, a) {
+        padding: 9.2px;
+        font-size: 12.65px;
+    }
+
+    .okno-wygranej button {
+        box-shadow: inset 0 0 0 3.45px #085e29;
+    }
+
+    .okno-wygranej button:focus-visible,
+    .okno-przegranej button:focus-visible,
+    .menu-koncowe:focus-visible {
+        outline-offset: -9.2px;
+    }
+
+    .okno-przegranej button,
+    .menu-koncowe {
+        box-shadow: inset 0 0 0 3.45px var(--cien-menu-koncowego);
+    }
+
+    .okno-wygranej button:hover {
+        transform: translateY(-2.3px);
+    }
+
+    .okno-przegranej button:hover,
+    .menu-koncowe:hover {
+        transform: translateY(-2.3px);
+    }
+
+    .okno-wygranej button:active,
+    .menu-koncowe:active,
+    .okno-przegranej button:active {
+        transform: translateY(2.3px);
+    }
+}

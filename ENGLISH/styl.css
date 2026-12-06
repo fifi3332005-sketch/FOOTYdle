@@ -976,7 +976,7 @@ body {
     }
 
     #podpowiedzi {
-        top: calc(100% + 0.3px);
+        top: 100%;
     }
 
     .naglowki {

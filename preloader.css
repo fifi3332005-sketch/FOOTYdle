@@ -55,3 +55,11 @@ html[data-zaladowane] .ekran-ladowania span {
         display: none;
     }
 }
+
+/* Wymiary desktopowe odpowiadające zoomowi 115%. */
+@media (width > 768px) and (hover: hover) and (pointer: fine) {
+    .ekran-ladowania {
+        font: 400 clamp(13.8px, 3.45vw, 23px) / 1.5 "Press Start 2P", monospace;
+        text-shadow: 2.3px 2.3px #823c00, 4.6px 4.6px #000;
+    }
+}

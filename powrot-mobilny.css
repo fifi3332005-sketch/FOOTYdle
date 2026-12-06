@@ -98,6 +98,61 @@
 }
 
 
+/* Wymiary desktopowe odpowiadające zoomowi 115%. */
+@media (width > 768px) and (hover: hover) and (pointer: fine) {
+    .wroc-do-menu-mobilny {
+        --rozmiar-grotu: 32.2px;
+        gap: 2.3px;
+        top: max(9.2px, env(safe-area-inset-top));
+        left: max(9.2px, env(safe-area-inset-left));
+        min-width: 50.6px;
+        height: 50.6px;
+        padding: 0 9.2px 0 4.6px;
+    }
+
+    .wroc-do-menu-mobilny.powrot-z-gry {
+        top: 73.6px;
+        left: 58.65px;
+    }
+
+    .wroc-do-menu-mobilny::before {
+        inset: 5% auto 5% 2.3px;
+        width: calc(var(--rozmiar-grotu) - 4.6px);
+        backdrop-filter: blur(4.6px);
+    }
+
+    .wroc-do-menu-mobilny svg {
+        --cien-grotu: drop-shadow(2.3px 2.3px 0 #d77813)
+            drop-shadow(2.3px 2.3px 0 #753009)
+            drop-shadow(2.3px 2.3px 0 #000);
+        top: -4.6px;
+        filter: var(--cien-grotu)
+            drop-shadow(0 0 3.45px rgba(255, 236, 147, .95))
+            drop-shadow(0 0 11.5px rgba(255, 193, 35, .75));
+    }
+
+    .wroc-do-menu-mobilny span {
+        font: 400 var(--rozmiar-napisu-powrotu, 8.05px) / 1.4 "Press Start 2P", monospace;
+        text-shadow: 1.15px 1.15px #d77813, 2.3px 2.3px #753009, 3.45px 3.45px #000;
+    }
+
+    .wroc-do-menu-mobilny:hover svg {
+        translate: -4.6px 0;
+    }
+
+    .wroc-do-menu-mobilny:is(:hover, :focus-visible) svg {
+        filter: var(--cien-grotu) brightness(1.15)
+            drop-shadow(0 0 4.6px rgba(255, 236, 147, 1))
+            drop-shadow(0 0 14.95px rgba(255, 193, 35, .9));
+    }
+
+    .wroc-do-menu-mobilny.powrot-z-gry {
+        --rozmiar-grotu: 64.4px;
+        --rozmiar-napisu-powrotu: 16.1px;
+        height: 64.4px;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .wroc-do-menu-mobilny svg {
         transition: none;

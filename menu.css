@@ -839,6 +839,278 @@ body {
     }
 }
 
+/* Skala desktopowa odpowiadająca zoomowi 115%. Wymiary względne zależą od ekranu. */
+@media (width > 768px) and (hover: hover) and (pointer: fine) {
+    .ekran-menu {
+        top: calc(21% + 11.5px);
+        gap: clamp(6.9px, 1.5vh, 20.7px);
+    }
+
+    #tytul-menu,
+    #tryby-glowne {
+        translate: 0 6.9px;
+    }
+
+    .menu-tytul {
+        padding: 4.6px 0;
+        font-size: clamp(11.5px, 2.415cqw, 32.2px);
+        -webkit-text-stroke: 1.15px #33200a;
+        text-shadow: 2.3px 2.3px 0 #d77813,
+            4.6px 4.6px 0 #753009,
+            6.9px 6.9px 0 #000000;
+    }
+
+    .tryby {
+        gap: clamp(4.6px, 1vh, 13.8px);
+    }
+
+    .tryby .kafelek {
+        height: min(109.25px, 11vh);
+        padding: 9.2px 16.1px;
+        gap: 5.75px;
+        border-width: 5.75px;
+        box-shadow: inset 0 0 0 4.6px #153b61,
+            inset 0 9.2px 0 #2c547c;
+        clip-path: polygon(
+            13.8px 0,
+            calc(100% - 13.8px) 0,
+            calc(100% - 13.8px) 4.6px,
+            calc(100% - 6.9px) 4.6px,
+            calc(100% - 6.9px) 13.8px,
+            100% 13.8px,
+            100% calc(100% - 13.8px),
+            calc(100% - 6.9px) calc(100% - 13.8px),
+            calc(100% - 6.9px) calc(100% - 4.6px),
+            calc(100% - 13.8px) calc(100% - 4.6px),
+            calc(100% - 13.8px) 100%,
+            13.8px 100%,
+            13.8px calc(100% - 4.6px),
+            6.9px calc(100% - 4.6px),
+            6.9px calc(100% - 13.8px),
+            0 calc(100% - 13.8px),
+            0 13.8px,
+            6.9px 13.8px,
+            6.9px 4.6px,
+            13.8px 4.6px
+        );
+    }
+
+    .nazwa-trybu {
+        font-size: clamp(10.35px, 1.8975cqw, 27.6px);
+        text-shadow: 3.45px 3.45px 0 #344e6a,
+            5.75px 5.75px 0 #000000;
+    }
+
+    .status {
+        padding: 4.6px 9.2px;
+        border-width: 3.45px;
+        font-size: clamp(5.75px, 0.92cqw, 13.8px);
+        box-shadow: 3.45px 3.45px 0 #192e45;
+    }
+
+    .tryby .ranked {
+        box-shadow: inset 0 0 0 4.6px #8b0015,
+            inset 0 9.2px 0 #57000e;
+    }
+
+    .ranked .nazwa-trybu {
+        text-shadow: 3.45px 3.45px 0 #8b0015,
+            5.75px 5.75px 0 #000000;
+    }
+
+    .ranked:hover {
+        filter: brightness(1.4)
+            drop-shadow(0 0 16.1px rgba(255, 0, 40, 0.9));
+    }
+
+    .tryby :is(.classic, .kafelek-top) {
+        box-shadow: inset 0 0 0 4.6px #92551d,
+            inset 0 9.2px 0 #5f391a;
+    }
+
+    :is(.classic, .kafelek-top) .nazwa-trybu {
+        text-shadow: 3.45px 3.45px 0 #985016,
+            5.75px 5.75px 0 #000000;
+    }
+
+    :is(.classic, .kafelek-top):hover {
+        filter: brightness(1.35)
+            drop-shadow(0 0 13.8px rgba(255, 206, 55, 0.8));
+    }
+
+    .tryby .more-modes,
+    .tryby .kafelek-dodatkowy:where(:not(.kafelek-top)) {
+        box-shadow: inset 0 0 0 4.6px #21864c,
+            inset 0 8.05px 0 #34a962;
+    }
+
+    .more-modes .nazwa-trybu,
+    .kafelek-dodatkowy:where(:not(.kafelek-top)) .nazwa-trybu {
+        font-size: clamp(10.35px, 1.8975cqw, 27.6px);
+        text-shadow: 2.3px 2.3px 0 #116a39,
+            4.6px 4.6px 0 #000000;
+    }
+
+    .more-modes:hover,
+    .kafelek-dodatkowy:where(:not(.kafelek-top)):hover {
+        filter: brightness(1.35)
+            drop-shadow(0 0 13.8px rgba(50, 255, 115, 0.8));
+    }
+
+    .tryby button.kafelek {
+        height: min(109.25px, 11vh);
+        padding: 9.2px 16.1px;
+    }
+
+    .more-modes:focus-visible,
+    .classic:focus-visible {
+        outline: 3.45px solid #ffffff;
+        outline-offset: 3.45px;
+    }
+
+    .podmenu-trybow {
+        gap: clamp(4.6px, 1vh, 13.8px);
+        translate: 0 52.9px;
+    }
+
+    .naglowek-podmenu {
+        min-height: calc(clamp(9.2px, 1.2cqw, 13.8px) * 1.5 + 16.1px);
+    }
+
+    .wroc-do-menu {
+        --rozmiar-grotu: clamp(101.2px, 10cqw, 128.8px);
+        top: calc(50% - 3.45px);
+        right: calc(87.5% + 23px);
+    }
+
+    .wroc-do-menu::before {
+        backdrop-filter: blur(4.6px);
+    }
+
+    .wroc-do-menu svg {
+        --cien-grotu: drop-shadow(2.3px 2.3px 0 #d77813)
+            drop-shadow(2.3px 2.3px 0 #753009)
+            drop-shadow(2.3px 2.3px 0 #000000);
+        filter: var(--cien-grotu)
+            drop-shadow(0 0 3.45px rgba(255, 236, 147, .95))
+            drop-shadow(0 0 11.5px rgba(255, 193, 35, .75));
+    }
+
+    .wroc-do-menu:hover svg {
+        translate: -4.6px 0;
+    }
+
+    .wroc-do-menu:is(:hover, :focus-visible) svg {
+        filter: var(--cien-grotu) brightness(1.15)
+            drop-shadow(0 0 4.6px rgba(255, 236, 147, 1))
+            drop-shadow(0 0 14.95px rgba(255, 193, 35, .9));
+    }
+
+    .tryby-dodatkowe .nazwa-trybu {
+        font-size: clamp(11.5px, 2.07cqw, 29.9px);
+    }
+
+    .tryby .kafelek-european {
+        box-shadow: inset 0 0 0 4.6px #1373df, inset 0 9.2px 0 #13bce9;
+    }
+
+    .kafelek-european .nazwa-trybu {
+        text-shadow: 3.45px 3.45px 0 #064d9a, 5.75px 5.75px 0 #03102d;
+    }
+
+    .kafelek-european:hover {
+        filter: brightness(1.35) drop-shadow(0 0 13.8px rgba(44, 217, 255, .8));
+    }
+
+    .tryby .kafelek-polish {
+        box-shadow: inset 0 0 0 4.6px #751a29, inset 0 8.05px 0 #9c2b3c;
+    }
+
+    .tryby .kafelek-english {
+        box-shadow: inset 0 0 0 4.6px #0e2458, inset 0 8.05px 0 #24386d;
+    }
+
+    .kafelek-english:hover {
+        filter: brightness(1.35) drop-shadow(0 0 13.8px rgba(145, 180, 255, .65));
+    }
+
+    .kafelek-polish .nazwa-trybu > span,
+    .kafelek-english .nazwa-trybu > span {
+        filter: drop-shadow(3.45px 3.45px #751a29) drop-shadow(2.3px 2.3px #000);
+    }
+
+    .kafelek-english .nazwa-trybu > span {
+        filter: drop-shadow(3.45px 3.45px #142754) drop-shadow(2.3px 2.3px #000);
+    }
+
+    .kafelek-english .nazwa-trybu > span:nth-child(3n) {
+        -webkit-text-stroke: 0.69px #b2c8ff;
+    }
+
+    .kafelek-dodatkowy:focus-visible {
+        outline: 2.3px solid #fff;
+        outline-offset: -5.75px;
+    }
+
+    .nazwa-trybu > span {
+        animation-name: fala-sekwencyjna-desktop;
+    }
+
+    /* Przy zoomie 115% wysokość 621 px odpowiada progowi 540 px. */
+    @media (max-height: 621px) {
+        .menu-tytul {
+            font-size: clamp(10.35px, 2.76cqw, 20.7px);
+            -webkit-text-stroke: 0;
+            text-shadow: 1.15px 1.15px #000;
+        }
+
+        .naglowek-podmenu .menu-tytul {
+            font-size: clamp(8.05px, 2.53cqw, 20.7px);
+        }
+
+        .wroc-do-menu {
+            --rozmiar-grotu: clamp(50.6px, calc(20vw - 23px), 101.2px);
+            right: calc(95% + 23px);
+        }
+
+        .tryby .kafelek {
+            padding: 2.3px 4.6px;
+            gap: 2.3px;
+            border-width: 2.3px;
+        }
+
+        .tryby .kafelek:where(:not(button)) {
+            width: 90%;
+        }
+
+        .tryby .nazwa-trybu {
+            font-size: clamp(9.2px, 2.415cqw, 16.1px);
+            text-shadow: 1.15px 1.15px #000;
+        }
+
+        .tryby-dodatkowe .nazwa-trybu {
+            font-size: clamp(10.35px, 2.5875cqw, 17.25px);
+        }
+
+        .kafelek-polish .nazwa-trybu > span,
+        .kafelek-english .nazwa-trybu > span {
+            filter: drop-shadow(1.15px 1.15px #000);
+        }
+
+        .status {
+            padding: 2.3px;
+            border-width: 1.15px;
+            font-size: clamp(8.05px, 1.61cqw, 11.5px);
+            box-shadow: none;
+        }
+    }
+}
+
+@keyframes fala-sekwencyjna-desktop {
+    0%, 12%, 100% { transform: translateY(0); }
+    5% { transform: translateY(-4.6px); }
+}
+
 /* 15. OGRANICZENIE ANIMACJI */
 
 @media (prefers-reduced-motion: reduce) {
