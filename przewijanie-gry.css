@@ -1,0 +1,28 @@
+/* Blokada strony zaczyna się wraz z czwartą odpowiedzią. */
+html {
+    scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+#historia::-webkit-scrollbar {
+    display: none;
+}
+
+html:has(#historia > .wiersz:nth-child(4)) {
+    overflow-y: hidden;
+    overscroll-behavior-y: none;
+}
+
+#historia:has(> .wiersz:nth-child(4)) {
+    max-height: var(--wysokosc-historii, 100dvh);
+    min-height: 0;
+    grid-auto-rows: max-content;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    overflow-anchor: none;
+    scrollbar-width: none;
+}
+
+#podpowiedzi {
+    overscroll-behavior-y: contain;
+}

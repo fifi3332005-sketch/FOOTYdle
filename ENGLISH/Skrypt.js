@@ -310,7 +310,7 @@ function sprawdzenie(wybor, zagadka) {
     }
 
     // Najnowsza próba na górze historii
-    document.getElementById("historia").prepend(wiersz);
+    dodajWierszHistorii(wiersz);
 
     // Ekran zwycięstwa po krótkiej pauzie
     if (trafienie) {
@@ -336,7 +336,7 @@ function sprawdzKlub() {
     }
 
     // Zamknięcie listy podpowiedzi
-    wyczyscPodpowiedzi(pole, document.getElementById("podpowiedzi"));
+    wyczyscPodpowiedzi();
 
     // Poprawna odpowiedź
     if (sprawdzenie(wybor, zagadka)) {
@@ -436,17 +436,11 @@ function pokazPrzegrana() {
 
 /* 11. AUTOMATYCZNE PODPOWIEDZI =========================== */
 
-function wyczyscPodpowiedzi(pole, lista) {
-    pole.removeAttribute("aria-activedescendant");
-    pole.setAttribute("aria-expanded", "false");
-    lista.replaceChildren();
-}
-
 function pokazPodpowiedzi() {
     const pole = document.getElementById("nazwaKlubu");
     const lista = document.getElementById("podpowiedzi");
 
-    wyczyscPodpowiedzi(pole, lista);
+    wyczyscPodpowiedzi();
 
     if (koniecGry) {
         return;
@@ -497,44 +491,12 @@ function pokazPodpowiedzi() {
     pole.setAttribute("aria-expanded", String(pasujace.length > 0));
 }
 
-function obsluzKlawiaturePodpowiedzi(zdarzenie) {
-    const { key, currentTarget: pole, isComposing } = zdarzenie;
-    if (isComposing || !["ArrowDown", "ArrowUp", "Enter"].includes(key)) {
-        return;
-    }
-
-    const lista = document.getElementById("podpowiedzi");
-    if (!lista.firstElementChild) {
-        return;
-    }
-
-    const aktywna = lista.querySelector('[aria-selected="true"]');
-    if (key === "Enter") {
-        if (aktywna) {
-            zdarzenie.preventDefault();
-            aktywna.click();
-        }
-        return;
-    }
-
-    zdarzenie.preventDefault();
-    const nastepna = key === "ArrowDown"
-        ? aktywna?.nextElementSibling ?? lista.firstElementChild
-        : aktywna?.previousElementSibling ?? lista.lastElementChild;
-
-    aktywna?.setAttribute("aria-selected", "false");
-    nastepna.setAttribute("aria-selected", "true");
-    pole.setAttribute("aria-activedescendant", nastepna.id);
-    nastepna.scrollIntoView({ block: "nearest" });
-}
-
 
 /* 12. URUCHOMIENIE GRY =================================== */
 
 // Reakcja na wpisywanie nazwy klubu
 const poleNazwyKlubu = document.getElementById("nazwaKlubu");
 poleNazwyKlubu.addEventListener("input", pokazPodpowiedzi);
-poleNazwyKlubu.addEventListener("keydown", obsluzKlawiaturePodpowiedzi);
 
 const widokMobilny = matchMedia("(max-width: 768px), (max-height: 540px) and (hover: none) and (pointer: coarse)");
 

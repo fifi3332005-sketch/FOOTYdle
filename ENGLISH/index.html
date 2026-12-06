@@ -42,9 +42,10 @@
 
     <!-- STYLE GRY -->
 
-    <link rel="stylesheet" href="./styl.css?v=podpowiedzi-bez-odstepu">
+    <link rel="stylesheet" href="./styl.css?v=aktywna-podpowiedz">
     <link rel="stylesheet" href="../powrot-mobilny.css?v=desktop-115">
     <link rel="stylesheet" href="../gra-desktop.css">
+    <link rel="stylesheet" href="../przewijanie-gry.css">
     <link rel="preload" as="image" href="../menu-mobile-bg.png"
         media="(max-width: 768px), (max-height: 540px) and (hover: none) and (pointer: coarse)">
     <link rel="preload" as="image" href="./classic-bg.png"
@@ -286,7 +287,7 @@
              5. HISTORIA PRÓB
              ====================================== -->
 
-        <div id="historia"></div>
+        <div id="historia" role="region" aria-label="Guess history"></div>
 
     </main>
 
@@ -304,7 +305,9 @@
          7. LOGIKA GRY
          ====================================== -->
 
-    <script src="./Skrypt.js?v=preloader" defer></script>
+    <script src="../przewijanie-gry.js?v=aktywna-podpowiedz" defer></script>
+    <script src="../podpowiedzi-gry.js" defer></script>
+    <script src="./Skrypt.js?v=aktywna-podpowiedz" defer></script>
 
 </body>
 </html>

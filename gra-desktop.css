@@ -183,9 +183,7 @@
         gap: 0 13.8px;
     }
 
-    .podpowiedz:hover,
-    .podpowiedz:focus-visible,
-    .podpowiedz[aria-selected="true"] {
+    .podpowiedz:focus-visible {
         outline-offset: -3.45px;
     }
 

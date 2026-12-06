@@ -45,11 +45,6 @@ body {
         touch-action: pan-y;
     }
 
-    html:not(:has(#historia > .wiersz:nth-child(4))) {
-        overflow-y: hidden;
-        overscroll-behavior-y: none;
-    }
-
     body {
         background-image: url("../menu-mobile-bg.png");
         background-size: 100% 106%;
@@ -301,10 +296,11 @@ body {
     border-bottom: 0;
 }
 
-.podpowiedz:hover,
-.podpowiedz:focus-visible,
 .podpowiedz[aria-selected="true"] {
     background: #185b36;
+}
+
+.podpowiedz:focus-visible {
     outline-offset: -3px;
 }
 
