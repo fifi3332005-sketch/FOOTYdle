@@ -390,6 +390,8 @@ function sprawdzKlub() {
         return;
     }
 
+    zamknijKlawiatureMobilna();
+
     // Zamknięcie listy podpowiedzi
     wyczyscPodpowiedzi();
 
@@ -532,7 +534,9 @@ function pokazPodpowiedzi() {
         // Wybranie klubu zatwierdza próbę
         opcja.addEventListener("click", function () {
             pole.value = klub.nazwa;
-            pole.focus({ preventScroll: widokMobilny.matches });
+            if (!widokMobilny.matches) {
+                pole.focus();
+            }
             sprawdzKlub();
         });
 
@@ -549,10 +553,8 @@ function pokazPodpowiedzi() {
 const poleNazwyKlubu = document.getElementById("nazwaKlubu");
 poleNazwyKlubu.addEventListener("input", pokazPodpowiedzi);
 
-const widokMobilny = matchMedia("(max-width: 768px), (max-height: 540px) and (hover: none) and (pointer: coarse)");
-
 function uruchomInterfejsGry() {
-    if (matchMedia("(hover: hover) and (pointer: fine)").matches &&
+    if (!widokMobilny.matches && matchMedia("(hover: hover) and (pointer: fine)").matches &&
         document.activeElement === document.body) {
         poleNazwyKlubu.focus({ preventScroll: true });
     }

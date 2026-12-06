@@ -8,7 +8,8 @@ html::-webkit-scrollbar,
     display: none;
 }
 
-html:has(#historia > .wiersz:nth-child(4)) {
+html:has(#historia > .wiersz:nth-child(4)),
+html[data-klawiatura-otwarta] {
     overflow-y: hidden;
     overscroll-behavior-y: none;
 }
@@ -21,6 +22,10 @@ html:has(#historia > .wiersz:nth-child(4)) {
     overscroll-behavior-y: contain;
     overflow-anchor: none;
     scrollbar-width: none;
+}
+
+html[data-klawiatura-otwarta] #historia:has(> .wiersz:nth-child(4)) {
+    overflow-y: hidden;
 }
 
 #podpowiedzi {
