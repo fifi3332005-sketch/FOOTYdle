@@ -55,3 +55,4 @@ async function przelaczMenu(pokazPodmenu) {
 otworzPodmenu.addEventListener("click", () => przelaczMenu(true));
 wrocDoMenu.addEventListener("click", () => przelaczMenu(false));
 wrocDoMenuMobilny.addEventListener("click", () => przelaczMenu(false));
+
