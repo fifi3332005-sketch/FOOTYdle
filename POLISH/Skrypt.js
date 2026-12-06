@@ -2,11 +2,6 @@
    GUESS THE FOOTBALL CLUB
    Główna logika gry
    ========================================================= */
-// Wcześniejsze ładowanie grafik końcowych
-
-const tloEkranuKoncowego = new Image();
-tloEkranuKoncowego.src = "./victory-bg.png";
-
 
 /* 1. USTAWIENIA I STAN GRY ================================ */
 
@@ -541,42 +536,50 @@ const poleNazwyKlubu = document.getElementById("nazwaKlubu");
 poleNazwyKlubu.addEventListener("input", pokazPodpowiedzi);
 poleNazwyKlubu.addEventListener("keydown", obsluzKlawiaturePodpowiedzi);
 
-if (matchMedia("(hover: hover) and (pointer: fine)").matches &&
-    document.activeElement === document.body) {
-    poleNazwyKlubu.focus({ preventScroll: true });
-}
-
 const widokMobilny = matchMedia("(max-width: 768px), (max-height: 540px) and (hover: none) and (pointer: coarse)");
 
-if (widokMobilny.matches) {
-    // Fokus po kliknięciu bez automatycznego przybliżania i przewijania.
-    poleNazwyKlubu.addEventListener("pointerdown", zdarzenie => {
-        if (document.activeElement !== poleNazwyKlubu) {
-            zdarzenie.preventDefault();
-        }
-    });
-    poleNazwyKlubu.addEventListener("click", () => {
-        if (document.activeElement !== poleNazwyKlubu) {
-            poleNazwyKlubu.focus({ preventScroll: true });
-        }
-    });
+function uruchomInterfejsGry() {
+    if (matchMedia("(hover: hover) and (pointer: fine)").matches &&
+        document.activeElement === document.body) {
+        poleNazwyKlubu.focus({ preventScroll: true });
+    }
 
-    const instrukcja = document.createElement("dialog");
-    instrukcja.className = "instrukcja-mobilna";
-    instrukcja.setAttribute("aria-label", "How to play");
-    instrukcja.appendChild(document.querySelector(".dymek-pixel").cloneNode(true));
-    instrukcja.addEventListener("cancel", zdarzenie => zdarzenie.preventDefault());
-    document.body.appendChild(instrukcja);
-    instrukcja.showModal();
+    if (widokMobilny.matches) {
+        // Fokus po kliknięciu bez automatycznego przybliżania i przewijania.
+        poleNazwyKlubu.addEventListener("pointerdown", zdarzenie => {
+            if (document.activeElement !== poleNazwyKlubu) {
+                zdarzenie.preventDefault();
+            }
+        });
+        poleNazwyKlubu.addEventListener("click", () => {
+            if (document.activeElement !== poleNazwyKlubu) {
+                poleNazwyKlubu.focus({ preventScroll: true });
+            }
+        });
 
-    setTimeout(() => {
-        instrukcja.close();
-        instrukcja.remove();
-    }, 3000);
+        const instrukcja = document.createElement("dialog");
+        instrukcja.className = "instrukcja-mobilna";
+        instrukcja.setAttribute("aria-label", "How to play");
+        instrukcja.appendChild(document.querySelector(".dymek-pixel").cloneNode(true));
+        instrukcja.addEventListener("cancel", zdarzenie => zdarzenie.preventDefault());
+        document.body.appendChild(instrukcja);
+        instrukcja.showModal();
+
+        setTimeout(() => {
+            instrukcja.close();
+            instrukcja.remove();
+        }, 3000);
+    }
 }
 
 // Początkowy stan licznika: 0/7
 aktualizujLicznik();
 
 // Wczytanie bazy i rozpoczęcie gry
-wczytajKluby();
+globalThis.footydleGrafikiGry = wczytajKluby().then(() => []);
+
+if (globalThis.footydleGotowe) {
+    globalThis.footydleGotowe.then(uruchomInterfejsGry);
+} else {
+    uruchomInterfejsGry();
+}

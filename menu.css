@@ -74,7 +74,7 @@ body {
         background: var(--grafika-menu-mobilnego) center top / 100% 106% no-repeat;
         overflow: hidden;
         overscroll-behavior-x: none;
-        touch-action: pan-y pinch-zoom;
+        touch-action: pan-y;
         scrollbar-width: none;
     }
 
@@ -113,6 +113,13 @@ body {
 }
 
 /* 4. SELECT GAME MODE */
+
+@media not ((max-width: 768px) or ((max-height: 540px) and (hover: none) and (pointer: coarse))) {
+    #tytul-menu,
+    #tryby-glowne {
+        translate: 0 6px;
+    }
+}
 
 .menu-tytul {
     flex: none;
@@ -533,7 +540,7 @@ body {
     flex: none;
     gap: clamp(4px, 1vh, 12px);
     width: 100%;
-    translate: 0 41px;
+    translate: 0 46px;
 }
 
 .naglowek-podmenu {
@@ -803,8 +810,8 @@ body {
 
     .podmenu-trybow {
         gap: clamp(6px, 1.5vh, 18px);
-        /* Wyrównaj układ do menu głównego, potem podnieś podmenu o 15 px. */
-        translate: 0 calc((min(95px, 11vh) + var(--odstep-kafelkow)) / 2 - 15px);
+        /* Wyrównaj układ do menu głównego, potem podnieś podmenu o 10 px. */
+        translate: 0 calc((min(95px, 11vh) + var(--odstep-kafelkow)) / 2 - 10px);
     }
 
     .naglowek-podmenu {

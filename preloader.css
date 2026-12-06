@@ -1,0 +1,57 @@
+.ekran-ladowania {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    place-items: center;
+    background: #04120b;
+    color: #ffdc55;
+    font: 400 clamp(12px, 3vw, 20px) / 1.5 "Press Start 2P", monospace;
+    text-shadow: 2px 2px #823c00, 4px 4px #000;
+}
+
+html[data-ladowanie] .ekran-ladowania,
+html[data-zaladowane] .ekran-ladowania {
+    display: grid;
+}
+
+html[data-ladowanie] body > :not(.ekran-ladowania) {
+    visibility: hidden;
+    opacity: 0;
+}
+
+html[data-ladowanie] body > :not(.ekran-ladowania),
+html[data-ladowanie] body > :not(.ekran-ladowania) * {
+    animation-play-state: paused !important;
+}
+
+html[data-ladowanie] .ekran-ladowania span {
+    animation: pulsowanie-ladowania 1.2s ease-in-out infinite alternate;
+}
+
+html[data-zaladowane] .ekran-ladowania {
+    animation: odsloniecie-strony 250ms ease-out both;
+}
+
+html[data-zaladowane] .ekran-ladowania span {
+    visibility: hidden;
+}
+
+@keyframes pulsowanie-ladowania {
+    from { opacity: .55; }
+    to { opacity: 1; }
+}
+
+@keyframes odsloniecie-strony {
+    to { opacity: 0; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-ladowanie] .ekran-ladowania span {
+        animation: none;
+    }
+
+    html[data-zaladowane] .ekran-ladowania {
+        display: none;
+    }
+}

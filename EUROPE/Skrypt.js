@@ -2,11 +2,6 @@
    GUESS THE FOOTBALL CLUB
    Główna logika gry
    ========================================================= */
-// Wcześniejsze ładowanie grafik końcowych
-
-const tloEkranuKoncowego = new Image();
-tloEkranuKoncowego.src = "./victory-bg.png";
-
 
 /* 1. USTAWIENIA I STAN GRY ================================ */
 
@@ -134,56 +129,55 @@ function rysujStrzalke(kierunek) {
 
 /* 5. FLAGI PAŃSTW ======================================== */
 
+const flagiKrajow = {
+    "Poland": "pl",
+    "England": "gb-eng",
+    "Spain": "es",
+    "Germany": "de",
+    "Italy": "it",
+    "France": "fr",
+    "Monaco": "mc",
+    "Norway": "no",
+    "Sweden": "se",
+    "Scotland": "gb-sct",
+    "Ukraine": "ua",
+    "Denmark": "dk",
+    "Netherlands": "nl",
+    "Belgium": "be",
+    "Portugal": "pt",
+    "Switzerland": "ch",
+    "Austria": "at",
+    "Czech Republic": "cz",
+    "Slovakia": "sk",
+    "Hungary": "hu",
+    "Croatia": "hr",
+    "Romania": "ro",
+    "Serbia": "rs",
+    "Greece": "gr",
+    "Bulgaria": "bg",
+    "Turkey": "tr",
+    "United States": "us",
+    "Canada": "ca",
+    "Mexico": "mx",
+    "Chile": "cl",
+    "Brazil": "br",
+    "Argentina": "ar",
+    "Saudi Arabia": "sa"
+};
+
+function adresFlagi(kraj) {
+    const kod = flagiKrajow[kraj];
+    return kod ? `https://flagcdn.com/${kod}.svg` : null;
+}
+
 function pokazFlage(kraj) {
-    const flagi = {
-        "Poland": "pl",
-        "England": "gb-eng",
-        "Spain": "es",
-        "Germany": "de",
-        "Italy": "it",
-        "France": "fr",
-        "Monaco": "mc",
-        "Norway": "no",
-        "Sweden": "se",
-        "Scotland": "gb-sct",
-        "Ukraine": "ua",
-        "Denmark": "dk",
-        "Netherlands": "nl",
-        "Belgium": "be",
-        "Portugal": "pt",
-        "Switzerland": "ch",
-        "Austria": "at",
-        "Czech Republic": "cz",
-        "Slovakia": "sk",
-        "Hungary": "hu",
-        "Croatia": "hr",
-        "Romania": "ro",
-        "Serbia": "rs",
-        "Greece": "gr",
-        "Bulgaria": "bg",
-        "Turkey": "tr",
-        "United States": "us",
-        "Canada": "ca",
-        "Mexico": "mx",
-        "Chile": "cl",
-        "Brazil": "br",
-        "Argentina": "ar",
-        "Saudi Arabia": "sa"
-    };
+    const adres = adresFlagi(kraj);
 
-    const kod = flagi[kraj];
-
-    if (!kod) {
+    if (!adres) {
         return "🏳️";
     }
 
-    return `
-        <img
-            src="https://flagcdn.com/${kod}.svg"
-            alt="${kraj}"
-            loading="lazy"
-        >
-    `;
+    return `<img src="${adres}" alt="${kraj}">`;
 }
 
 
@@ -593,42 +587,50 @@ const poleNazwyKlubu = document.getElementById("nazwaKlubu");
 poleNazwyKlubu.addEventListener("input", pokazPodpowiedzi);
 poleNazwyKlubu.addEventListener("keydown", obsluzKlawiaturePodpowiedzi);
 
-if (matchMedia("(hover: hover) and (pointer: fine)").matches &&
-    document.activeElement === document.body) {
-    poleNazwyKlubu.focus({ preventScroll: true });
-}
-
 const widokMobilny = matchMedia("(max-width: 768px), (max-height: 540px) and (hover: none) and (pointer: coarse)");
 
-if (widokMobilny.matches) {
-    // Fokus po kliknięciu bez automatycznego przybliżania i przewijania.
-    poleNazwyKlubu.addEventListener("pointerdown", zdarzenie => {
-        if (document.activeElement !== poleNazwyKlubu) {
-            zdarzenie.preventDefault();
-        }
-    });
-    poleNazwyKlubu.addEventListener("click", () => {
-        if (document.activeElement !== poleNazwyKlubu) {
-            poleNazwyKlubu.focus({ preventScroll: true });
-        }
-    });
+function uruchomInterfejsGry() {
+    if (matchMedia("(hover: hover) and (pointer: fine)").matches &&
+        document.activeElement === document.body) {
+        poleNazwyKlubu.focus({ preventScroll: true });
+    }
 
-    const instrukcja = document.createElement("dialog");
-    instrukcja.className = "instrukcja-mobilna";
-    instrukcja.setAttribute("aria-label", "How to play");
-    instrukcja.appendChild(document.querySelector(".dymek-pixel").cloneNode(true));
-    instrukcja.addEventListener("cancel", zdarzenie => zdarzenie.preventDefault());
-    document.body.appendChild(instrukcja);
-    instrukcja.showModal();
+    if (widokMobilny.matches) {
+        // Fokus po kliknięciu bez automatycznego przybliżania i przewijania.
+        poleNazwyKlubu.addEventListener("pointerdown", zdarzenie => {
+            if (document.activeElement !== poleNazwyKlubu) {
+                zdarzenie.preventDefault();
+            }
+        });
+        poleNazwyKlubu.addEventListener("click", () => {
+            if (document.activeElement !== poleNazwyKlubu) {
+                poleNazwyKlubu.focus({ preventScroll: true });
+            }
+        });
 
-    setTimeout(() => {
-        instrukcja.close();
-        instrukcja.remove();
-    }, 3000);
+        const instrukcja = document.createElement("dialog");
+        instrukcja.className = "instrukcja-mobilna";
+        instrukcja.setAttribute("aria-label", "How to play");
+        instrukcja.appendChild(document.querySelector(".dymek-pixel").cloneNode(true));
+        instrukcja.addEventListener("cancel", zdarzenie => zdarzenie.preventDefault());
+        document.body.appendChild(instrukcja);
+        instrukcja.showModal();
+
+        setTimeout(() => {
+            instrukcja.close();
+            instrukcja.remove();
+        }, 3000);
+    }
 }
 
 // Początkowy stan licznika: 0/7
 aktualizujLicznik();
 
 // Wczytanie bazy i rozpoczęcie gry
-wczytajKluby();
+globalThis.footydleGrafikiGry = wczytajKluby().then(() => kluby.map(klub => adresFlagi(klub.kraj)).filter(Boolean));
+
+if (globalThis.footydleGotowe) {
+    globalThis.footydleGotowe.then(uruchomInterfejsGry);
+} else {
+    uruchomInterfejsGry();
+}

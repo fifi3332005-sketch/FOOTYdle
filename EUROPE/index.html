@@ -2,11 +2,17 @@
 <html lang="en">
 
 <head>
+    <link rel="stylesheet" href="../preloader.css">
+    <script>
+        document.documentElement.setAttribute("data-ladowanie", "");
+        setTimeout(() => document.documentElement.removeAttribute("data-ladowanie"), 10000);
+    </script>
+    <script src="../preloader.js" defer></script>
     <meta charset="UTF-8">
 
     <meta
         name="viewport"
-        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     >
 
     <meta name="theme-color" content="#003d13">
@@ -29,18 +35,27 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Press+Start+2P&display=swap"
         rel="stylesheet"
+        data-czcionki media="print"
+        onload="this.media = 'all'; this.setAttribute('data-gotowe', '')"
+        onerror="this.setAttribute('data-gotowe', '')"
     >
 
     <!-- STYLE GRY -->
 
-    <link rel="stylesheet" href="./styl.css?v=licznik-mobilny-66">
-    <link rel="stylesheet" href="../powrot-mobilny.css">
+    <link rel="stylesheet" href="./styl.css?v=licznik-komputer">
+    <link rel="stylesheet" href="../powrot-mobilny.css?v=powrot-w-grze">
     <link rel="preload" as="image" href="../menu-mobile-bg.png"
         media="(max-width: 768px), (max-height: 540px) and (hover: none) and (pointer: coarse)">
+    <link rel="preload" as="image" href="./classic-bg.png"
+        media="not ((max-width: 768px) or ((max-height: 540px) and (hover: none) and (pointer: coarse)))">
+    <link rel="preload" as="image" href="./victory-bg.png">
+    <link rel="preload" as="image" href="./defeat-bg.png">
 
+    <script src="../blokada-przyblizenia.js" defer></script>
 </head>
 
 <body>
+    <div class="ekran-ladowania" role="status"><span>LOADING...</span></div>
 
     <a class="wroc-do-menu-mobilny powrot-z-gry" href="../index.html">
         <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
@@ -67,14 +82,6 @@
                     </p>
                 </div>
             </div>
-            <a class="powrot-menu" href="../index.html">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter"
-                    aria-hidden="true">
-                    <path d="M3 11 12 3l9 8M6 9v12h12V9M10 21v-6h4v6"/>
-                </svg>
-                <span>BACK TO MENU</span>
-            </a>
         </header>
 
         <!-- ======================================
@@ -287,20 +294,16 @@
          6. BIBLIOTEKA IKON LUCIDE
          ====================================== -->
 
-    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-
-    <script>
-        if (typeof lucide !== "undefined") {
-            lucide.createIcons();
-        }
-    </script>
-
+    <script async data-ikony
+        src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+        onload="this.setAttribute('data-gotowe', '')"
+        onerror="this.setAttribute('data-gotowe', '')"></script>
 
     <!-- ======================================
          7. LOGIKA GRY
          ====================================== -->
 
-    <script src="./Skrypt.js?v=fokus-bez-przyblizenia"></script>
+    <script src="./Skrypt.js?v=preloader" defer></script>
 
 </body>
 </html>

@@ -42,7 +42,7 @@ body {
     body {
         overflow-x: clip;
         overscroll-behavior-x: none;
-        touch-action: pan-y pinch-zoom;
+        touch-action: pan-y;
     }
 
     html:not(:has(#historia > .wiersz:nth-child(4))) {
@@ -61,30 +61,6 @@ body {
     gap: 14px;
     max-width: 1150px;
     margin-inline: auto;
-}
-
-.powrot-menu {
-    display: grid;
-    visibility: hidden;
-    place-items: center;
-    align-content: center;
-    align-self: start;
-    justify-self: end;
-    gap: 4px;
-    width: 149px;
-    height: 66px;
-    translate: 3px 20px;
-    font: 400 9px / 1 var(--pixel);
-    text-decoration: none;
-}
-
-.powrot-menu:focus-visible {
-    outline-offset: -8px;
-}
-
-.powrot-menu svg {
-    width: 22px;
-    height: 22px;
 }
 
 /* Instrukcja */
@@ -129,10 +105,6 @@ body {
     filter: none;
 }
 
-.gra:has(#historia > .wiersz) .powrot-menu {
-    visibility: visible;
-}
-
 .dymek-pixel::before {
     content: "";
     position: absolute;
@@ -167,7 +139,7 @@ body {
 .licznik-banner {
     position: absolute;
     top: 24px;
-    left: 51px;
+    right: 51px;
     z-index: 30;
     display: flex;
     flex-direction: column;
@@ -178,6 +150,12 @@ body {
     font-weight: 400;
 }
 
+@media not ((max-width: 768px) or ((max-height: 540px) and (hover: none) and (pointer: coarse))) {
+    body:not(:has(#historia > .wiersz)) > .licznik-banner {
+        visibility: hidden;
+    }
+}
+
 .licznik-etykieta {
     color: #ffdc55;
     font-size: clamp(11px, 1vw, 15px);
@@ -185,8 +163,7 @@ body {
     text-shadow: 2px 2px 0 #823c00, 4px 4px 0 #000;
 }
 
-.licznik-tablica,
-.powrot-menu {
+.licznik-tablica {
     border: 4px solid #57ed87;
     background: #071d14;
     color: #fff;
@@ -199,10 +176,6 @@ body {
     place-items: center;
     width: 162px;
     height: 71px;
-}
-
-.powrot-menu span {
-    text-shadow: 2px 2px 0 #007b26, 3.5px 3.5px 0 #000;
 }
 
 .licznik-wartosc {
@@ -866,21 +839,13 @@ body {
         height: 41px;
     }
 
-    .licznik-tablica,
-    .powrot-menu {
+    .licznik-tablica {
         border-width: 3px;
     }
 
     .licznik-wartosc {
         font-size: 20px;
         letter-spacing: 1px;
-    }
-
-    .powrot-menu {
-        width: 73px;
-        font-size: 8px;
-        line-height: 1.2;
-        translate: 3px -25px;
     }
 
     .panel-wpisywania {
@@ -984,10 +949,6 @@ body {
         top: max(4px, env(safe-area-inset-top));
         left: auto;
         right: max(12px, env(safe-area-inset-right));
-    }
-
-    .gora-gry > .powrot-menu {
-        display: none;
     }
 
     .licznik-tablica {

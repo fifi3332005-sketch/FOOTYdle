@@ -1,85 +1,102 @@
 .wroc-do-menu-mobilny {
     display: none;
+    --rozmiar-grotu: 28px;
+    position: absolute;
+    z-index: 31;
+    align-items: center;
+    gap: 2px;
+    top: max(8px, env(safe-area-inset-top));
+    left: max(8px, env(safe-area-inset-left));
+    right: auto;
+    width: auto;
+    min-width: 44px;
+    height: 44px;
+    padding: 0 8px 0 4px;
+    border: 0;
+    outline: none;
+    background: transparent;
+    translate: none;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.wroc-do-menu-mobilny.powrot-z-gry {
+    display: flex;
+    top: 64px;
+    left: 51px;
+}
+
+.wroc-do-menu-mobilny::before {
+    content: "";
+    position: absolute;
+    inset: 5% auto 5% 2px;
+    width: calc(var(--rozmiar-grotu) - 4px);
+    background: rgba(3, 10, 20, .22);
+    backdrop-filter: blur(4px);
+    mask-image: radial-gradient(ellipse, #000 35%, transparent 72%);
+    pointer-events: none;
+}
+
+.wroc-do-menu-mobilny svg {
+    --cien-grotu: drop-shadow(2px 2px 0 #d77813)
+        drop-shadow(2px 2px 0 #753009)
+        drop-shadow(2px 2px 0 #000);
+    position: relative;
+    display: block;
+    flex: none;
+    top: -4px;
+    width: var(--rozmiar-grotu);
+    height: var(--rozmiar-grotu);
+    fill: #ffdc55;
+    stroke: #33200a;
+    stroke-width: 4px;
+    filter: var(--cien-grotu)
+        drop-shadow(0 0 3px rgba(255, 236, 147, .95))
+        drop-shadow(0 0 10px rgba(255, 193, 35, .75));
+    transition: translate .18s ease, scale .12s ease, filter .18s ease;
+    pointer-events: none;
+}
+
+.wroc-do-menu-mobilny span {
+    position: relative;
+    color: #ffdc55;
+    font: 400 var(--rozmiar-napisu-powrotu, 7px) / 1.4 "Press Start 2P", monospace;
+    text-shadow: 1px 1px #d77813, 2px 2px #753009, 3px 3px #000;
+    white-space: nowrap;
+}
+
+.wroc-do-menu-mobilny:hover svg {
+    translate: -4px 0;
+}
+
+.wroc-do-menu-mobilny:is(:hover, :focus-visible) svg {
+    filter: var(--cien-grotu) brightness(1.15)
+        drop-shadow(0 0 4px rgba(255, 236, 147, 1))
+        drop-shadow(0 0 13px rgba(255, 193, 35, .9));
+}
+
+.wroc-do-menu-mobilny:active svg {
+    scale: .94;
 }
 
 @media (max-width: 768px), (max-height: 540px) and (hover: none) and (pointer: coarse) {
     .menu:has(#podmenu-trybow:not([hidden])) > .wroc-do-menu-mobilny,
     .wroc-do-menu-mobilny.powrot-z-gry {
-        --rozmiar-grotu: 28px;
-        position: absolute;
-        z-index: 31;
         display: flex;
-        align-items: center;
-        gap: 2px;
         top: max(8px, env(safe-area-inset-top));
         left: max(8px, env(safe-area-inset-left));
-        right: auto;
-        width: auto;
-        min-width: 44px;
-        height: 44px;
-        padding: 0 8px 0 4px;
-        border: 0;
-        outline: none;
-        background: transparent;
-        translate: none;
-        text-decoration: none;
-        cursor: pointer;
-        touch-action: manipulation;
-    }
-
-    .wroc-do-menu-mobilny::before {
-        content: "";
-        position: absolute;
-        inset: 5% auto 5% 2px;
-        width: calc(var(--rozmiar-grotu) - 4px);
-        background: rgba(3, 10, 20, .22);
-        backdrop-filter: blur(4px);
-        mask-image: radial-gradient(ellipse, #000 35%, transparent 72%);
-        pointer-events: none;
-    }
-
-    .wroc-do-menu-mobilny svg {
-        --cien-grotu: drop-shadow(2px 2px 0 #d77813)
-            drop-shadow(2px 2px 0 #753009)
-            drop-shadow(2px 2px 0 #000);
-        position: relative;
-        display: block;
-        flex: none;
-        top: -4px;
-        width: var(--rozmiar-grotu);
-        height: var(--rozmiar-grotu);
-        fill: #ffdc55;
-        stroke: #33200a;
-        stroke-width: 4px;
-        filter: var(--cien-grotu)
-            drop-shadow(0 0 3px rgba(255, 236, 147, .95))
-            drop-shadow(0 0 10px rgba(255, 193, 35, .75));
-        transition: translate .18s ease, scale .12s ease, filter .18s ease;
-        pointer-events: none;
-    }
-
-    .wroc-do-menu-mobilny span {
-        position: relative;
-        color: #ffdc55;
-        font: 400 7px / 1.4 "Press Start 2P", monospace;
-        text-shadow: 1px 1px #d77813, 2px 2px #753009, 3px 3px #000;
-        white-space: nowrap;
-    }
-
-    .wroc-do-menu-mobilny:hover svg {
-        translate: -4px 0;
-    }
-
-    .wroc-do-menu-mobilny:is(:hover, :focus-visible) svg {
-        filter: var(--cien-grotu) brightness(1.15)
-            drop-shadow(0 0 4px rgba(255, 236, 147, 1))
-            drop-shadow(0 0 13px rgba(255, 193, 35, .9));
-    }
-
-    .wroc-do-menu-mobilny:active svg {
-        scale: .94;
     }
 }
+
+@media not ((max-width: 768px) or ((max-height: 540px) and (hover: none) and (pointer: coarse))) {
+    .wroc-do-menu-mobilny.powrot-z-gry {
+        --rozmiar-grotu: 56px;
+        --rozmiar-napisu-powrotu: 14px;
+        height: 56px;
+    }
+}
+
 
 @media (prefers-reduced-motion: reduce) {
     .wroc-do-menu-mobilny svg {

@@ -3,11 +3,17 @@
 <html lang="en">
 
 <head>
+    <link rel="stylesheet" href="./preloader.css">
+    <script>
+        document.documentElement.setAttribute("data-ladowanie", "");
+        setTimeout(() => document.documentElement.removeAttribute("data-ladowanie"), 10000);
+    </script>
+    <script src="./preloader.js" defer></script>
     <meta charset="UTF-8">
 
     <meta
         name="viewport"
-        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     >
 
     <title>FOOTYdle — Arcade Menu</title>
@@ -24,21 +30,31 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
         rel="stylesheet"
+        data-czcionki media="print"
+        onload="this.media = 'all'; this.setAttribute('data-gotowe', '')"
+        onerror="this.setAttribute('data-gotowe', '')"
     >
 
     <!-- STYLE MENU -->
     <link rel="stylesheet" href="./menu.css?v=wspolny-powrot-mobilny">
-    <link rel="stylesheet" href="./powrot-mobilny.css">
+    <link rel="stylesheet" href="./powrot-mobilny.css?v=powrot-w-grze">
     <link rel="preload" as="image" href="./menu-mobile-bg.png"
         media="(max-width: 768px), (max-height: 540px) and (hover: none) and (pointer: coarse)">
+    <link rel="preload" as="image" href="./menu_bg.png"
+        media="not ((max-width: 768px) or ((max-height: 540px) and (hover: none) and (pointer: coarse)))">
+    <link rel="preload" as="image" href="./ranked-bg.png">
+    <link rel="preload" as="image" href="./classic-bg.png">
+    <link rel="preload" as="image" href="./modes-bg.png">
     <link rel="preload" as="image" href="./top5-bg.png" fetchpriority="low">
     <link rel="preload" as="image" href="./european-bg.png" fetchpriority="low">
     <link rel="preload" as="image" href="./english-bg.png" fetchpriority="low">
     <link rel="preload" as="image" href="./polish-bg.png" fetchpriority="low">
     <script src="./menu.js?v=mobile-005" defer></script>
+    <script src="./blokada-przyblizenia.js" defer></script>
 </head>
 
 <body>
+    <div class="ekran-ladowania" role="status"><span>LOADING...</span></div>
 
     <main class="menu">
 
