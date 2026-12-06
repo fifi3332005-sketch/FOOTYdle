@@ -192,7 +192,7 @@ body {
     position: relative;
     width: min(58%, 628px);
     justify-self: center;
-    margin-top: 35px;
+    margin-top: 45px;
 }
 
 #nazwaKlubu {
@@ -976,7 +976,7 @@ body {
     }
 
     #podpowiedzi {
-        top: calc(100% + 1px);
+        top: calc(100% + 0.3px);
     }
 
     .naglowki {
